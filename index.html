@@ -8,14 +8,14 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Evas Hundeschule – Das Ziel ist Lebensfreude.">
-<meta property="og:description" content="Hundetraining im Allgäu – gewaltfrei, persönlich, auf euch zugeschnitten.">
-<!-- BEISPIEL: og:url und og:image setzen, sobald die Domain und ein echtes Foto feststehen -->
+<meta property="og:description" content="Evas Hundeschule in Altusried/Krugzell: gewaltfreies Hundetraining im Allgäu. Welpenstunde, Gruppenstunde und Einzelstunde. Vereinbare ein Kennenlerngespräch mit Eva.">
+<!-- BEISPIEL: og:url und og:image setzen, sobald Domain und echtes Foto feststehen -->
 <meta name="theme-color" content="#344e41">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,686 +24,171 @@
   "description": "Gewaltfreies Hundetraining im Allgäu: Welpenstunde, Gruppenstunde für Junghunde bis ins hohe Alter, Einzelstunde.",
   "telephone": "+49 152 34124401",
   "founder": { "@type": "Person", "name": "Eva Kupzok" },
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Gries 1",
-    "postalCode": "87452",
-    "addressLocality": "Altusried/Krugzell",
-    "addressCountry": "DE"
-  }
+  "address": { "@type": "PostalAddress", "streetAddress": "Gries 1", "postalCode": "87452", "addressLocality": "Altusried/Krugzell", "addressCountry": "DE" }
 }
 </script>
-
-<style>
-/* ==========================================================================
-   DESIGN-SYSTEM
-   Fünf Farben, nichts sonst. Abstufungen nur per color-mix().
-   ========================================================================== */
-:root{
-  --sand:#dad7cd;
-  --sage:#a3b18a;
-  --fern:#588157;
-  --forest:#3a5a40;
-  --deep:#344e41;
-
-  /* Abstufungen aus den fünf Farben */
-  --sand-dim:color-mix(in srgb,var(--sand) 72%,var(--sage));
-  --line-dark:color-mix(in srgb,var(--deep) 22%,transparent);
-  --line-light:color-mix(in srgb,var(--sand) 24%,transparent);
-
-  /* Typografie */
-  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
-  --f-text:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --t-hero:clamp(3.25rem,11.5vw,10rem);
-  --t-h2:clamp(2.25rem,6vw,4.75rem);
-  --t-h3:clamp(1.5rem,3vw,2.25rem);
-  --t-lead:clamp(1.15rem,1.6vw,1.4rem);
-  --t-body:1.0625rem;
-
-  /* Spacing: 8px-Basis */
-  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2rem; --s5:3rem; --s6:4rem; --s8:6rem; --s10:8rem;
-  --section:clamp(var(--s8),12vw,var(--s10) + var(--s4));
-  --gutter:clamp(var(--s3),5vw,var(--s8));
-
-  /* Radien, Schatten, Easing */
-  --r-s:.5rem; --r-m:1.25rem; --r-l:2.5rem; --r-pill:999px;
-  --shadow:0 .5rem 2rem color-mix(in srgb,var(--deep) 28%,transparent);
-  --ease:cubic-bezier(.22,.8,.24,1);
-  --ease-soft:cubic-bezier(.4,0,.2,1);
-}
-
-/* ==========================================================================
-   BASIS
-   ========================================================================== */
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--sand);color:var(--deep);font:400 var(--t-body)/1.65 var(--f-text);overflow-x:hidden}
-img,svg{display:block;max-width:100%}
-h1,h2,h3,p,ul,ol,blockquote,figure{margin:0}
-ul,ol{padding:0;list-style:none}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-
-/* Feines Korn über der ganzen Seite */
-body::after{
-  content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-:focus-visible{outline:3px solid var(--fern);outline-offset:3px;border-radius:var(--r-s)}
-.on-dark :focus-visible,.dark :focus-visible{outline-color:var(--sage)}
-
-.skip{position:absolute;left:var(--s2);top:-6rem;z-index:200;background:var(--deep);color:var(--sand);padding:var(--s2) var(--s3);border-radius:var(--r-s);transition:transform .3s var(--ease)}
-.skip:focus{transform:translateY(7rem)}
-
-.wrap{width:min(100% - 2*var(--gutter),78rem);margin-inline:auto}
-.section{padding-block:var(--section);position:relative}
-.dark{background:var(--deep);color:var(--sand)}
-.dark.forest{background:var(--forest)}
-.eyebrow{font:700 .8125rem/1 var(--f-text);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
-.eyebrow::before{content:"";width:2.5rem;height:2px;background:currentColor;opacity:.6}
-h2.big{font:600 var(--t-h2)/1 var(--f-display);letter-spacing:-.02em;font-variation-settings:"opsz" 144;max-width:16ch}
-h2.big em,.hero h1 em{font-style:italic;font-weight:400}
-.dark h2.big em{color:var(--sage)}
-.lead{font-size:var(--t-lead);line-height:1.55;max-width:44ch}
-.prose{max-width:34rem}
-.prose p+p{margin-top:var(--s2)}
-
-/* Buttons – #fff nur auf --fern, Text >= 18.7px fett (= "großer Text", 3:1 reicht) */
-.btn{
-  --bg:var(--fern);--fg:#fff;
-  display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);
-  min-height:3.5rem;padding:.75rem 1.75rem;border:2px solid var(--bg);border-radius:var(--r-pill);
-  background:var(--bg);color:var(--fg);font:700 1.2rem/1.2 var(--f-text);text-decoration:none;cursor:pointer;
-  transition:transform .35s var(--ease),background-color .25s var(--ease-soft),border-color .25s var(--ease-soft);
-}
-.btn:hover{background:var(--forest);border-color:var(--forest);transform:translateY(-2px)}
-.btn:active{transform:translateY(1px) scale(.98)}
-.btn svg{width:1.25rem;height:1.25rem;transition:transform .35s var(--ease)}
-.btn:hover svg{transform:translateX(4px)}
-.btn.ghost{--bg:transparent;--fg:currentColor;border-color:currentColor}
-.btn.ghost:hover{background:var(--sand);color:var(--deep);border-color:var(--sand)}
-.dark .btn.ghost:hover{background:var(--sand);color:var(--deep)}
-.dark .btn:not(.ghost):hover{background:var(--sage);border-color:var(--sage);color:var(--deep)}
-.tlink{font-weight:700;text-decoration:underline;text-decoration-color:var(--fern);text-decoration-thickness:3px;text-underline-offset:.3em;transition:text-decoration-color .2s var(--ease-soft)}
-.tlink:hover{text-decoration-color:currentColor}
-
-/* Scroll-Einblendung (nur opacity/transform) */
-.js .rv{opacity:0;transform:translateY(1.75rem);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
-.js .rv.in{opacity:1;transform:none}
-
-/* ==========================================================================
-   NAVIGATION
-   ========================================================================== */
-.nav{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--deep) 94%,transparent);color:var(--sand);backdrop-filter:blur(8px)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:4.5rem;gap:var(--s3)}
-.brand{font:600 1.5rem/1 var(--f-display);text-decoration:none;display:flex;align-items:center;gap:.6rem;min-height:2.75rem}
-.brand svg{width:1.6rem;height:1.6rem;color:var(--sage)}
-.brand:hover svg{transform:rotate(-12deg)}
-.brand svg{transition:transform .35s var(--ease)}
-.menu{display:flex;align-items:center;gap:var(--s4)}
-.menu a:not(.btn){display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-weight:500;position:relative}
-.menu a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:.35rem;height:2px;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.menu a:not(.btn):hover::after,.menu a[aria-current="true"]::after{transform:scaleX(1)}
-.menu a:not(.btn):active{opacity:.7}
-.menu .btn{min-height:2.75rem;padding:.5rem 1.25rem;font-size:1.2rem}
-.burger{display:none;width:2.75rem;height:2.75rem;border:0;border-radius:var(--r-s);background:transparent;color:inherit;cursor:pointer;place-items:center}
-.burger:hover{background:var(--line-light)}
-.burger:active{transform:scale(.94)}
-.burger span{display:block;width:1.5rem;height:2px;background:currentColor;margin:.3rem auto;transition:transform .3s var(--ease),opacity .2s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(.5rem) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-.5rem) rotate(-45deg)}
-/* Leinen-Fortschritt: die Linie wächst, je weiter ihr lest */
-.leash{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--forest)}
-.leash i{position:absolute;inset:0;background:var(--sage);transform:scaleX(0);transform-origin:left}
-
-@media (max-width:56rem){
-  .burger{display:grid}
-  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);padding:var(--s2) var(--gutter) var(--s4);border-top:1px solid var(--line-light);
-    opacity:0;visibility:hidden;transform:translateY(-.75rem);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
-  .menu.open{opacity:1;visibility:visible;transform:none}
-  .menu a:not(.btn){min-height:3.25rem;font-size:1.25rem;border-bottom:1px solid var(--line-light)}
-  .menu a:not(.btn)::after{display:none}
-  .menu .btn{margin-top:var(--s3);min-height:3.5rem}
-}
-
-/* ==========================================================================
-   HERO
-   ========================================================================== */
-.hero{background:var(--deep);color:var(--sand);padding-top:clamp(var(--s6),9vw,var(--s10));overflow:hidden;position:relative;isolation:isolate}
-.hero .wrap{position:relative;z-index:2}
-.hero h1{font:600 var(--t-hero)/.88 var(--f-display);letter-spacing:-.035em;font-variation-settings:"opsz" 144;max-width:9ch}
-.hero h1 em{color:var(--sage);display:block}
-.hero .claim{margin-top:var(--s4);font-size:var(--t-lead);max-width:30ch;line-height:1.45}
-.hero .cta-row{margin-top:var(--s4);display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center}
-.hero .note{margin-top:var(--s3);font-size:.9375rem;color:var(--sand-dim)}
-.scene{position:relative;margin-top:calc(-1*clamp(3rem,8vw,7rem));z-index:1}
-.scene svg{width:100%;height:auto}
-.ridge-1{fill:var(--forest)} .ridge-2{fill:var(--fern)} .ridge-3{fill:var(--sage)}
-.ridge-4{fill:var(--sand)}
-.paw{fill:var(--deep)}
-.paws .p{opacity:0;transform:translateY(8px) scale(.6);transform-box:fill-box;transform-origin:center;animation:step .6s var(--ease) forwards;animation-delay:calc(var(--k)*.32s + .6s)}
-@keyframes step{to{opacity:.85;transform:none}}
-.hero .sun{transform-box:fill-box;transform-origin:center;animation:breathe 9s var(--ease-soft) infinite alternate}
-@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
-
-/* ==========================================================================
-   ANGEBOT – redaktionelle Zeilen statt Kartenraster
-   ========================================================================== */
-.offer-head{display:grid;gap:var(--s4);margin-bottom:var(--s6)}
-@media (min-width:56rem){.offer-head{grid-template-columns:1.4fr 1fr;align-items:end}}
-.rows{border-top:2px solid var(--deep)}
-.row{display:grid;gap:var(--s2) var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line-dark);align-items:baseline;position:relative;transition:background-color .3s var(--ease-soft)}
-@media (min-width:48rem){.row{grid-template-columns:minmax(7rem,.7fr) 2fr 1.1fr auto;padding-inline:var(--s2)}}
-.row:hover{background:color-mix(in srgb,var(--sage) 28%,transparent)}
-.row .price{font:800 clamp(3rem,7vw,5.5rem)/.9 var(--f-display);letter-spacing:-.04em;font-variation-settings:"opsz" 144}
-.row .price small{font:500 1rem/1 var(--f-text);letter-spacing:0;display:block;margin-top:.5rem}
-.row h3{font:600 var(--t-h3)/1.1 var(--f-display)}
-.row p{margin-top:var(--s1);max-width:38ch}
-.row .when{font-weight:500}
-.row .when span{display:block;font-size:.9375rem;font-weight:400}
-.row .btn{justify-self:start}
-@media (min-width:48rem){.row .btn{justify-self:end}}
-.more{margin-top:var(--s6);display:grid;gap:var(--s3)}
-@media (min-width:48rem){.more{grid-template-columns:1fr 2fr;gap:var(--s6)}}
-.more h3{font:600 var(--t-h3)/1.1 var(--f-display)}
-.more dl{margin:0;display:grid;gap:0}
-.more dl>div{display:grid;gap:.25rem var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line-dark)}
-@media (min-width:40rem){.more dl>div{grid-template-columns:12rem 1fr}}
-.more dt{font-weight:700}
-.more dd{margin:0}
-.tbc{font-size:.9375rem;margin-top:var(--s3);max-width:60ch}
-
-/* ==========================================================================
-   HALTUNG (dunkel, große Typo)
-   ========================================================================== */
-.stance .statement{font:400 clamp(2rem,5.4vw,4.5rem)/1.08 var(--f-display);letter-spacing:-.02em;max-width:20ch;font-variation-settings:"opsz" 144}
-.stance .statement b{font-weight:600;font-style:italic;color:var(--sage)}
-.promises{margin-top:var(--s8);border-top:1px solid var(--line-light)}
-.promise{display:grid;gap:var(--s1) var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line-light);transition:padding-left .45s var(--ease)}
-@media (min-width:48rem){.promise{grid-template-columns:5rem 1fr 1.4fr;align-items:baseline}.promise:hover{padding-left:var(--s3)}}
-.promise .n{font:400 1.25rem/1 var(--f-display);color:var(--sage);font-style:italic}
-.promise h3{font:600 clamp(2rem,4.5vw,3.5rem)/1 var(--f-display);letter-spacing:-.02em;font-variation-settings:"opsz" 144}
-.promise p{max-width:42ch}
-
-/* ==========================================================================
-   ABLAUF
-   ========================================================================== */
-.steps{margin-top:var(--s6);display:grid;gap:var(--s5);counter-reset:s;position:relative}
-.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s3) var(--s3);position:relative}
-.step::before{counter-increment:s;content:counter(s);font:800 clamp(4rem,14vw,11rem)/.78 var(--f-display);color:var(--sage);letter-spacing:-.05em;font-variation-settings:"opsz" 144;min-width:.7em}
-.step h3{font:600 var(--t-h3)/1.1 var(--f-display);margin-bottom:var(--s1)}
-.step p{max-width:42ch}
-@media (min-width:56rem){
-  .steps{grid-template-columns:repeat(3,1fr);gap:var(--s5)}
-  .step{grid-template-columns:1fr;align-content:start}
-  .step:nth-child(2){margin-top:var(--s6)}
-  .step:nth-child(3){margin-top:var(--s8)}
-}
-.steps-cta{margin-top:var(--s6)}
-
-/* ==========================================================================
-   ORT – Wetter-Schalter
-   ========================================================================== */
-.place-grid{display:grid;gap:var(--s6);align-items:center}
-@media (min-width:56rem){.place-grid{grid-template-columns:1fr 1.1fr;gap:var(--s8)}}
-.toggle{display:inline-flex;padding:.375rem;border-radius:var(--r-pill);background:var(--forest);margin-block:var(--s3)}
-.toggle button{border:0;background:transparent;color:var(--sand);min-height:2.75rem;padding:.5rem 1.4rem;border-radius:var(--r-pill);font-weight:700;cursor:pointer;transition:background-color .3s var(--ease-soft),color .3s var(--ease-soft),transform .2s var(--ease)}
-.toggle button:hover{background:color-mix(in srgb,var(--sage) 30%,transparent)}
-.toggle button:active{transform:scale(.96)}
-.toggle button[aria-pressed="true"]{background:var(--sand);color:var(--deep)}
-.place-text{min-height:7.5rem}
-.place-text p{max-width:38ch}
-.pane{display:none}.pane.on{display:block;animation:fadein .6s var(--ease)}
-@keyframes fadein{from{opacity:0;transform:translateY(.75rem)}to{opacity:1;transform:none}}
-.stage{position:relative;border-radius:var(--r-l);overflow:hidden;background:var(--forest);aspect-ratio:5/4;box-shadow:var(--shadow)}
-.stage svg{width:100%;height:100%}
-.stage .sunny,.stage .rainy{transition:opacity .7s var(--ease-soft)}
-.stage .rainy{opacity:0}
-.stage.rain .sunny{opacity:0}
-.stage.rain .rainy{opacity:1}
-.drop{fill:var(--sage);opacity:.7;animation:fall 1.1s linear infinite;animation-delay:calc(var(--d)*-1s)}
-@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(260px)}}
-.stage .sunray{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* ==========================================================================
-   STIMMEN
-   ========================================================================== */
-.voice-hero{margin-block:var(--s6) var(--s8);max-width:60rem}
-.voice-hero blockquote{font:400 clamp(2rem,5.5vw,4.5rem)/1.05 var(--f-display);letter-spacing:-.025em;font-variation-settings:"opsz" 144}
-.voice-hero blockquote::before{content:"„";display:block;font-size:2.2em;line-height:.6;color:var(--fern);margin-bottom:var(--s2)}
-.voice-hero figcaption{margin-top:var(--s3);font-weight:700}
-.voices{columns:1;column-gap:var(--s5)}
-@media (min-width:48rem){.voices{columns:2}}
-@media (min-width:72rem){.voices{columns:3}}
-.voice{break-inside:avoid;margin-bottom:var(--s5);padding-top:var(--s3);border-top:2px solid var(--deep)}
-.voice blockquote{line-height:1.6}
-.voice cite{display:block;margin-top:var(--s2);font:700 .9375rem/1 var(--f-text);font-style:normal;letter-spacing:.04em}
-.voices-note{margin-top:var(--s2);font-size:.9375rem}
-
-/* ==========================================================================
-   ÜBER EVA
-   ========================================================================== */
-.about-grid{display:grid;gap:var(--s6)}
-@media (min-width:56rem){.about-grid{grid-template-columns:5fr 6fr;gap:var(--s8);align-items:start}}
-.photo-ph{position:relative;aspect-ratio:4/5;border-radius:var(--r-l) var(--r-l) var(--r-l) 8rem;overflow:hidden;background:var(--fern);display:grid;place-items:end start;padding:var(--s3);box-shadow:var(--shadow)}
-.photo-ph svg{position:absolute;inset:0;width:100%;height:100%}
-.photo-ph p{position:relative;font-weight:700;background:var(--deep);color:var(--sand);padding:var(--s1) var(--s2);border-radius:var(--r-s);font-size:.9375rem}
-.facts{margin-top:var(--s5);display:grid;gap:var(--s3)}
-.facts div{border-top:1px solid var(--line-light);padding-top:var(--s2)}
-.facts dt{font:700 .8125rem/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:var(--s1)}
-.facts dd{margin:0;max-width:44ch}
-.cert{margin-top:var(--s5);border:2px dashed var(--sage);border-radius:var(--r-m);padding:var(--s3)}
-.cert p{font-size:.9375rem}
-
-/* ==========================================================================
-   ANMELDEN / KONTAKT
-   ========================================================================== */
-.signup-grid{display:grid;gap:var(--s6);margin-top:var(--s6)}
-@media (min-width:56rem){.signup-grid{grid-template-columns:1fr 1.15fr;gap:var(--s8);align-items:start}}
-.signup-grid>*{min-width:0}
-.direct{display:grid;gap:var(--s3)}
-.phone{font:800 clamp(2rem,5vw,3.75rem)/1 var(--f-display);letter-spacing:-.03em;text-decoration:none;display:inline-block;min-height:2.75rem}
-.phone:hover{color:var(--fern)}
-.btn-row{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.address{font-style:normal;border-top:2px solid var(--deep);padding-top:var(--s3);margin-top:var(--s2)}
-.address strong{font:600 var(--t-h3)/1.1 var(--f-display);display:block;margin-bottom:var(--s1)}
-.address p{margin-top:var(--s2);font-size:.9375rem;max-width:40ch}
-
-form{background:var(--deep);color:var(--sand);border-radius:var(--r-l);padding:clamp(var(--s3),4vw,var(--s5));box-shadow:var(--shadow)}
-form h3{font:600 var(--t-h3)/1.1 var(--f-display);margin-bottom:var(--s3)}
-.field{margin-bottom:var(--s3)}
-.field label{display:block;font-weight:700;margin-bottom:.4rem}
-.field .hint{font-weight:400;color:var(--sand-dim)}
-.field input,.field select,.field textarea{width:100%;min-height:3.25rem;padding:.75rem 1rem;background:color-mix(in srgb,var(--sand) 10%,var(--deep));border:2px solid var(--line-light);border-radius:var(--r-s);color:var(--sand);transition:border-color .25s var(--ease-soft),background-color .25s var(--ease-soft)}
-.field select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='10'><path d='M1 1l7 7 7-7' fill='none' stroke='%23a3b18a' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.75rem}
-.field textarea{min-height:8rem;resize:vertical}
-.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--sage)}
-.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-color:var(--sage)}
-.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--sand);border-style:dashed}
-.err{display:none;margin-top:.4rem;font-weight:700;font-size:.9375rem}
-.err::before{content:"→ "}
-.field.bad .err{display:block}
-.check{display:flex;gap:var(--s2);align-items:flex-start}
-.check input{appearance:none;flex:none;width:1.75rem;height:1.75rem;min-height:0;margin-top:.1rem;border:2px solid var(--sage);border-radius:.4rem;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
-.check input:checked{background:var(--sage)}
-.check input:checked::after{content:"";width:.75rem;height:.4rem;border-left:3px solid var(--deep);border-bottom:3px solid var(--deep);transform:translateY(-1px) rotate(-45deg)}
-.check label{font-weight:400;margin:0;cursor:pointer;min-height:2.75rem;display:flex;align-items:center}
-.form-actions{margin-top:var(--s3)}
-form .btn{width:100%}
-form .btn:hover{background:var(--sage);border-color:var(--sage);color:var(--deep)}
-.form-status{margin-top:var(--s2);font-weight:700}
-.form-status:empty{display:none}
-.success{display:none;background:var(--forest);border:2px solid var(--sage);border-radius:var(--r-m);padding:var(--s4);margin-top:var(--s3)}
-.success.show{display:block;animation:fadein .6s var(--ease)}
-.success h4{font:600 var(--t-h3)/1.1 var(--f-display);margin:0 0 var(--s1)}
-.success .btn{margin-top:var(--s3);width:auto}
-.success .btn:hover{background:var(--sage);color:var(--deep)}
-form.sent .fields{display:none}
-form.sent h3{display:none}
-
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
-footer{background:var(--deep);color:var(--sand);padding-block:var(--s8) var(--s4);position:relative;overflow:hidden}
-.foot-big{font:600 clamp(2.75rem,10vw,9rem)/.9 var(--f-display);letter-spacing:-.04em;font-variation-settings:"opsz" 144;color:var(--sage);max-width:12ch}
-.foot-grid{display:grid;gap:var(--s4);margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line-light)}
-@media (min-width:48rem){.foot-grid{grid-template-columns:2fr 1fr 1fr}}
-footer h2{font:700 .8125rem/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:var(--s2)}
-footer a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-decoration-color:var(--sage);text-underline-offset:.25em;text-decoration-thickness:2px}
-footer a:hover{text-decoration-color:var(--sand)}
-footer a:active{opacity:.7}
-footer address{font-style:normal}
-.legal{margin-top:var(--s5);font-size:.875rem;color:var(--sand-dim)}
-
-/* ==========================================================================
-   BEWEGUNG REDUZIEREN
-   ========================================================================== */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .js .rv{opacity:1;transform:none}
-  .paws .p{opacity:.85;transform:none}
-  .drop{display:none}
-}
-</style>
 </head>
-
-<body>
+<body data-page="index">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-
-<!-- NAVIGATION -->
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Evas Hundeschule, zum Seitenanfang">
+    <a class="brand" href="index.html" aria-label="Evas Hundeschule, zur Startseite">
       <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><ellipse cx="16" cy="21" rx="7" ry="6"/><ellipse cx="6.5" cy="13" rx="2.8" ry="3.6" transform="rotate(-20 6.5 13)"/><ellipse cx="12.5" cy="7.5" rx="2.8" ry="3.8"/><ellipse cx="19.5" cy="7.5" rx="2.8" ry="3.8"/><ellipse cx="25.5" cy="13" rx="2.8" ry="3.6" transform="rotate(20 25.5 13)"/></svg>
       Evas Hundeschule
     </a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Hauptnavigation">
-      <a href="#training">Training</a>
-      <a href="#ablauf">So läuft's ab</a>
-      <a href="#eva">Über Eva</a>
-      <a href="#stimmen">Stimmen</a>
-      <a href="#anmelden">Anfahrt &amp; Kontakt</a>
-      <a class="btn" href="#anmelden">Kennenlerngespräch vereinbaren</a>
+      <a href="training.html" data-page="training">Training</a><a href="ablauf.html" data-page="ablauf">So läuft's ab</a><a href="ueber-eva.html" data-page="ueber-eva">Über Eva</a><a href="stimmen.html" data-page="stimmen">Stimmen</a><a href="kontakt.html" data-page="kontakt">Anfahrt &amp; Kontakt</a>
+      <a class="btn" href="kontakt.html#anmelden">Kennenlerngespräch vereinbaren</a>
     </nav>
   </div>
   <div class="leash" aria-hidden="true"><i id="leash"></i></div>
 </header>
-
 <main id="inhalt">
 
-<!-- 1. HERO -->
 <section class="hero" id="top" aria-labelledby="h-hero">
-  <div class="wrap">
-    <h1 id="h-hero">Das Ziel ist <em>Lebensfreude.</em></h1>
-    <p class="claim">Hundetraining im Allgäu – gewaltfrei, persönlich, auf euch zugeschnitten.</p>
-    <div class="cta-row">
-      <a class="btn" href="#anmelden">Kennenlerngespräch vereinbaren
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
-      <a class="tlink" href="tel:+4915234124401">oder gleich anrufen: 0152/34124401</a>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h-hero">Das Ziel ist <em>Lebensfreude.</em></h1>
+      <p class="claim">Hundetraining im Allgäu – gewaltfrei, persönlich, auf euch zugeschnitten.</p>
+      <div class="cta-row">
+        <a class="btn" href="kontakt.html#anmelden">Kennenlerngespräch vereinbaren <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
+        <a class="tlink" href="tel:+4915234124401">oder gleich anrufen: 0152/34124401</a>
+      </div>
+      <p class="note">Altusried/Krugzell · Gruppen mit 3 bis 10 Teams · Freitag und Samstag</p>
     </div>
-    <p class="note">Altusried/Krugzell · Gruppen mit 3 bis 10 Teams · Freitag und Samstag</p>
+    <figure class="photo r-54 arch hero-photo "><img src="https://images.unsplash.com/photo-1632739773321-0b7eb2606a97?auto=format&amp;fit=crop&amp;w=900&amp;q=72" width="900" height="1100" alt="Mensch und Hund gehen entspannt nebeneinander auf einem Bergpfad" fetchpriority="high"></figure>
   </div>
-
-  <!-- Allgäu-Silhouette mit Pfotenspur: Eigene SVG-Grafik, Platz für ein echtes Foto später -->
   <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" width="1440" height="520">
-      <circle class="sun" cx="1130" cy="170" r="92" fill="var(--sage)" opacity=".9"/>
+      <circle class="sun" cx="1130" cy="190" r="70" fill="var(--sage)" opacity=".9"/>
       <path class="ridge-1" d="M0 300 L120 210 L210 270 L360 120 L470 240 L560 190 L700 300 L840 170 L960 270 L1090 200 L1230 290 L1340 230 L1440 280 V520 H0Z"/>
       <path class="ridge-2" d="M0 380 C160 300 260 340 400 300 C560 255 640 360 820 330 C1000 300 1120 250 1260 300 C1340 328 1400 320 1440 310 V520 H0Z"/>
       <path class="ridge-3" d="M0 440 C200 390 360 430 560 405 C760 380 960 340 1180 385 C1300 408 1380 400 1440 390 V520 H0Z"/>
       <path class="ridge-4" d="M0 490 C240 455 480 480 720 460 C960 440 1200 455 1440 470 V520 H0Z"/>
       <g class="paws">
-        <g class="p" style="--k:0"><use href="#paw" transform="translate(150 463) rotate(-8) scale(.8)"/></g>
-        <g class="p" style="--k:1"><use href="#paw" transform="translate(250 452) rotate(-6) scale(.8)"/></g>
-        <g class="p" style="--k:2"><use href="#paw" transform="translate(360 463) rotate(-9) scale(.8)"/></g>
-        <g class="p" style="--k:3"><use href="#paw" transform="translate(470 450) rotate(-5) scale(.8)"/></g>
-        <g class="p" style="--k:4"><use href="#paw" transform="translate(585 460) rotate(-8) scale(.8)"/></g>
-        <g class="p" style="--k:5"><use href="#paw" transform="translate(700 445) rotate(-4) scale(.8)"/></g>
-        <g class="p" style="--k:6"><use href="#paw" transform="translate(820 452) rotate(-3) scale(.8)"/></g>
-        <g class="p" style="--k:7"><use href="#paw" transform="translate(940 440) rotate(-2) scale(.8)"/></g>
+        <g class="p" style="--k:0"><use href="#paw" transform="translate(150 463) rotate(-6) scale(.8)"/></g><g class="p" style="--k:1"><use href="#paw" transform="translate(250 452) rotate(-6) scale(.8)"/></g><g class="p" style="--k:2"><use href="#paw" transform="translate(360 463) rotate(-6) scale(.8)"/></g><g class="p" style="--k:3"><use href="#paw" transform="translate(470 450) rotate(-6) scale(.8)"/></g><g class="p" style="--k:4"><use href="#paw" transform="translate(585 460) rotate(-6) scale(.8)"/></g><g class="p" style="--k:5"><use href="#paw" transform="translate(700 445) rotate(-6) scale(.8)"/></g><g class="p" style="--k:6"><use href="#paw" transform="translate(820 452) rotate(-6) scale(.8)"/></g><g class="p" style="--k:7"><use href="#paw" transform="translate(940 440) rotate(-6) scale(.8)"/></g>
       </g>
-      <defs>
-        <g id="paw" class="paw"><ellipse cx="0" cy="8" rx="12" ry="10"/><ellipse cx="-14" cy="-6" rx="4.5" ry="6" transform="rotate(-22 -14 -6)"/><ellipse cx="-5" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="6" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="15" cy="-6" rx="4.5" ry="6" transform="rotate(22 15 -6)"/></g>
-      </defs>
+      <defs><g id="paw" class="paw"><ellipse cx="0" cy="8" rx="12" ry="10"/><ellipse cx="-14" cy="-6" rx="4.5" ry="6" transform="rotate(-22 -14 -6)"/><ellipse cx="-5" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="6" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="15" cy="-6" rx="4.5" ry="6" transform="rotate(22 15 -6)"/></g></defs>
     </svg>
   </div>
 </section>
 
-<!-- 2. TRAINING -->
-<section class="section" id="training" aria-labelledby="h-training">
+<section class="section" aria-labelledby="h-angebot">
   <div class="wrap">
-    <div class="offer-head">
-      <div>
-        <p class="eyebrow">Training</p>
-        <h2 class="big rv" id="h-training">Für jedes Team gibt es die passende Stunde.</h2>
-      </div>
-      <p class="lead rv" style="--i:1">Vom Welpen bis zum Senior: Eva holt euch dort ab, wo ihr steht. Gruppen sind klein, mit 3 bis 10 Teams, damit niemand untergeht.</p>
+    <p class="eyebrow">Training</p>
+    <h2 class="big rv" id="h-angebot">Eine Stunde, die zu euch passt.</h2>
+    <div class="bento">
+      <a class="tile big rv" href="training.html#gruppe">
+        <img src="https://images.unsplash.com/photo-1776821878780-183d54e064cb?auto=format&amp;fit=crop&amp;w=900&amp;q=72" width="900" height="900" alt="Mehrere Hunde stehen entspannt zusammen auf einer Wiese" loading="lazy" decoding="async">
+        <div class="tile-body"><h3>Junghunde bis ins hohe Alter</h3><p>Es ist nie zu spät. Gruppenstunde in kleiner Runde, mit 3 bis 10 Teams.</p><span class="go">Mehr zur Gruppenstunde <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="tile rv" style="--i:1" href="training.html#welpen">
+        <img src="https://images.unsplash.com/photo-1562176566-73c303ac1617?auto=format&amp;fit=crop&amp;w=700&amp;q=72" width="700" height="560" alt="Ein neugieriger Welpe liegt im Gras" loading="lazy" decoding="async">
+        <div class="tile-body"><h3>Welpenstunde</h3><p>Ruhig starten. Welpen lernen die Welt kennen, ganz in ihrem Tempo.</p><span class="go">Mehr zur Welpenstunde <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span></div>
+      </a>
+      <a class="tile rv" style="--i:2" href="training.html#einzel">
+        <img src="https://images.unsplash.com/photo-1741942731788-5712579ebb16?auto=format&amp;fit=crop&amp;w=700&amp;q=72" width="700" height="560" alt="Ein Hund wartet gespannt auf ein Leckerli" loading="lazy" decoding="async">
+        <div class="tile-body"><h3>Einzelstunde</h3><p>Nur ihr und Eva, genau auf euer Thema zugeschnitten.</p><span class="go">Mehr zur Einzelstunde <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></span></div>
+      </a>
     </div>
-
-    <ul class="rows">
-      <li class="row rv">
-        <div class="price">10&nbsp;€<small>pro Stunde</small></div>
-        <div><h3>Welpenstunde</h3><p>Ruhig starten: Welpen lernen die Welt kennen, ganz in ihrem Tempo. Ruhe finden, Sitz, Platz und Bleib, Rückruf über den Namen, entspannt zum Tierarzt.</p></div>
-        <div class="when">Fr 17 Uhr<br>Sa 10 Uhr<span>Gruppe, 3 bis 10 Teams</span></div>
-        <a class="btn" href="#anmelden" data-topic="Welpenstunde">Platz in der Welpenstunde anfragen</a>
-      </li>
-      <li class="row rv">
-        <div class="price">25&nbsp;€<small>pro Stunde</small></div>
-        <div><h3>Junghunde bis ins hohe Alter</h3><p>Es ist nie zu spät. Ob Junghund mit Flausen, Neuzugang aus dem Tierschutz oder Senior, der noch etwas lernen will: Ruhetraining, Rückruf, Leinenführigkeit, allein bleiben.</p></div>
-        <div class="when">Fr 17 Uhr<br>Sa 10 Uhr<span>Gruppe, 3 bis 10 Teams</span></div>
-        <a class="btn" href="#anmelden" data-topic="Gruppenstunde">Platz in der Gruppenstunde anfragen</a>
-      </li>
-      <li class="row rv">
-        <div class="price">50&nbsp;€<small>pro Stunde</small></div>
-        <div><h3>Einzelstunde</h3><p>Nur ihr und Eva, genau auf euer Thema zugeschnitten. Auf der Wiese, in der Tenne oder als Hausbesuch bei euch zu Hause.</p></div>
-        <div class="when">Nach Absprache<span>Hausbesuch: Preis auf Anfrage</span></div>
-        <a class="btn" href="#anmelden" data-topic="Einzelstunde">Einzelstunde anfragen</a>
-      </li>
-    </ul>
-
-    <div class="more rv">
-      <h3>Für Teams, die mehr wollen</h3>
-      <dl>
-        <div><dt>Agility</dt><dd>Im Sommer mittwochs um 18 Uhr, in der Gruppe. Preis: bei Eva erfragen.</dd></div>
-        <div><dt>Fährtentraining</dt><dd>Den Hund mit der Nase arbeiten lassen. Preis und Termin: bei Eva erfragen.</dd></div>
-        <div><dt>Begleithund</dt><dd>Training für den entspannten Alltag, auf Wunsch mit Prüfung. Preis und Termin: bei Eva erfragen.</dd></div>
-      </dl>
-    </div>
-    <!-- TODO Eva: Preise/Termine für Agility, Fährte, Begleithund, Hausbesuch; Preise "pro Stunde" und Stundenlänge bestätigen -->
-    <p class="tbc">Alle Preise gelten pro Stunde. Genaue Dauer und die offenen Preise teilt Eva dir im Kennenlerngespräch mit.</p>
+    <p class="also rv">Dazu gibt es Hausbesuche, Agility, Fährtentraining und Begleithund. <a class="tlink" href="training.html">Alle Angebote mit Terminen ansehen</a></p>
   </div>
 </section>
 
-<!-- 3. HALTUNG -->
 <section class="section dark stance" aria-labelledby="h-stance">
   <div class="wrap">
-    <p class="eyebrow">Evas Haltung</p>
-    <h2 class="statement rv" id="h-stance">Wir arbeiten mit <b>Bindung und Vertrauen</b>, nicht mit Druck.</h2>
-
+    <div class="stance-grid">
+      <div>
+        <p class="eyebrow">Evas Haltung</p>
+        <h2 class="statement rv" id="h-stance">Wir arbeiten mit <b>Bindung und Vertrauen</b>, nicht mit Druck.</h2>
+      </div>
+      <figure class="photo r-54 round-l rv "><img src="https://images.unsplash.com/photo-1551779891-b83901e1f8b3?auto=format&amp;fit=crop&amp;w=800&amp;q=72" width="800" height="640" alt="Eine Frau sitzt im Gras und spielt mit ihrem Hund" loading="lazy" decoding="async"></figure>
+    </div>
     <ol class="promises">
-      <li class="promise rv">
-        <span class="n">eins</span>
-        <h3>Gewaltfrei</h3>
-        <p>Eva arbeitet ohne tierschutzrelevante Hilfsmittel und liest die Körpersprache deines Hundes. Er muss sich nicht fügen, er soll verstehen.</p>
-      </li>
-      <li class="promise rv">
-        <span class="n">zwei</span>
-        <h3>Persönlich</h3>
-        <p>Am Anfang steht ein Kennenlerngespräch. Danach trainiert ihr in einer Gruppe mit 3 bis 10 Teams oder in der Einzelstunde.</p>
-      </li>
-      <li class="promise rv">
-        <span class="n">drei</span>
-        <h3>Alltagstauglich</h3>
-        <p>Mensch und Hund lernen gleichermaßen: auf der Wiese, in der Tenne und im echten Leben.</p>
-      </li>
+      <li class="promise rv"><span class="n">eins</span><h3>Gewaltfrei</h3><p>Eva arbeitet ohne tierschutzrelevante Hilfsmittel und liest die Körpersprache deines Hundes.</p></li>
+      <li class="promise rv"><span class="n">zwei</span><h3>Persönlich</h3><p>Am Anfang steht ein Kennenlerngespräch. Danach trainiert ihr in der Gruppe oder in der Einzelstunde.</p></li>
+      <li class="promise rv"><span class="n">drei</span><h3>Alltagstauglich</h3><p>Mensch und Hund lernen gleichermaßen: auf der Wiese, in der Tenne und im echten Leben.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- 4. ABLAUF -->
-<section class="section" id="ablauf" aria-labelledby="h-ablauf">
+<section class="section" aria-labelledby="h-eva">
+  <div class="wrap eva-grid">
+    <div class="eva-photos rv">
+      <figure class="ph r-45 arch main "><!-- BEISPIEL: Platzhalter, durch echtes Foto ersetzen --><svg viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="95" r="44"/><path d="M14 250c0-66 38-104 86-104s86 38 86 104z"/></svg><figcaption>Foto von Eva folgt</figcaption></figure>
+      <figure class="ph paw r-45 mini a sm "><!-- BEISPIEL: Platzhalter, durch echtes Foto ersetzen --><svg viewBox="-24 -26 48 48" aria-hidden="true"><ellipse cx="0" cy="8" rx="12" ry="10"/><ellipse cx="-14" cy="-6" rx="4.5" ry="6" transform="rotate(-22 -14 -6)"/><ellipse cx="-5" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="6" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="15" cy="-6" rx="4.5" ry="6" transform="rotate(22 15 -6)"/></svg><figcaption></figcaption></figure>
+      <figure class="ph paw r-45 mini b sm "><!-- BEISPIEL: Platzhalter, durch echtes Foto ersetzen --><svg viewBox="-24 -26 48 48" aria-hidden="true"><ellipse cx="0" cy="8" rx="12" ry="10"/><ellipse cx="-14" cy="-6" rx="4.5" ry="6" transform="rotate(-22 -14 -6)"/><ellipse cx="-5" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="6" cy="-14" rx="4.5" ry="6.5"/><ellipse cx="15" cy="-6" rx="4.5" ry="6" transform="rotate(22 15 -6)"/></svg><figcaption></figcaption></figure>
+    </div>
+    <div>
+      <p class="eyebrow">Eva Kupzok</p>
+      <h2 class="big rv" id="h-eva">Eva trainiert mit euch. Ihre zwei Rottweiler arbeiten mit.</h2>
+      <div class="prose rv" style="margin-top:var(--s3)">
+        <p>Die Begeisterung für Hunde begann bei den Hunden ihrer Großeltern. Mit 20 bekam Eva eine Appenzeller Sennenhündin und lernte so einen erfahrenen Hundetrainer kennen. Er wurde über zwölf Jahre ihr Lehrmeister.</p>
+        <p style="margin-top:var(--s3)"><a class="btn" href="ueber-eva.html">Evas Geschichte lesen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark forest" aria-labelledby="h-ablauf">
   <div class="wrap">
     <p class="eyebrow">So läuft's ab</p>
     <h2 class="big rv" id="h-ablauf">In drei Schritten vom Fragezeichen zum Training.</h2>
     <ol class="steps">
       <li class="step rv"><div><h3>Kennenlerngespräch</h3><p>Ihr erzählt, was euch beschäftigt. Eva schaut sich Hund und Mensch an.</p></div></li>
-      <li class="step rv" style="--i:1"><div><h3>Euer Plan</h3><p>Eva sagt, welche Stunde zu euch passt, Gruppe oder Einzelstunde, und was ihr als Erstes übt.</p></div></li>
+      <li class="step rv" style="--i:1"><div><h3>Euer Plan</h3><p>Eva sagt, welche Stunde zu euch passt und was ihr als Erstes übt.</p></div></li>
       <li class="step rv" style="--i:2"><div><h3>Training</h3><p>Ihr startet auf der Wiese oder in der Tenne, in eurem Tempo.</p></div></li>
     </ol>
-    <div class="steps-cta rv"><a class="btn" href="#anmelden">Kennenlerngespräch vereinbaren</a></div>
+    <div class="steps-cta rv"><a class="btn ghost" href="ablauf.html">Den Ablauf im Detail <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
-<!-- 5. ORT -->
-<section class="section dark forest" id="ort" aria-labelledby="h-ort">
+<section class="section" id="ort" aria-labelledby="h-ort">
   <div class="wrap place-grid">
     <div>
       <p class="eyebrow">Trainingsort</p>
       <h2 class="big rv" id="h-ort">Bei <em>jedem</em> Wetter ist Platz für euch.</h2>
-      <div class="toggle rv" role="group" aria-label="Wetter wählen">
+      <div class="toggle on-sand rv" role="group" aria-label="Wetter wählen">
         <button type="button" id="b-sun" aria-pressed="true">Sonne</button>
         <button type="button" id="b-rain" aria-pressed="false">Regen</button>
       </div>
       <div class="place-text" aria-live="polite">
-        <div class="pane on" id="p-sun"><p class="lead">Bei gutem Wetter trainieren wir auf einer eingezäunten Wiese. Mit Blick auf die Allgäuer Alpen.</p></div>
+        <div class="pane on" id="p-sun"><p class="lead">Bei gutem Wetter trainieren wir auf einer eingezäunten Wiese mit Blick auf die Allgäuer Alpen.</p></div>
         <div class="pane" id="p-rain"><p class="lead">Wenn es regnet, ziehen wir in die Tenne, den ehemaligen Heuboden. So fällt keine Stunde aus.</p></div>
       </div>
+      <p><a class="tlink" href="kontakt.html#anfahrt">So findet ihr uns</a></p>
     </div>
-    <div class="stage rv" id="stage" role="img" aria-label="Illustration: links die eingezäunte Wiese bei Sonne, bei Regen die Tenne mit Dach">
-      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
-        <rect width="500" height="400" fill="var(--deep)"/>
-        <g class="sunny">
-          <g class="sunray"><circle cx="380" cy="110" r="70" fill="none" stroke="var(--sage)" stroke-width="2" stroke-dasharray="4 14"/></g>
-          <circle cx="380" cy="110" r="42" fill="var(--sage)"/>
-          <path d="M0 250 L90 170 L160 225 L260 130 L350 220 L420 175 L500 235 V400H0Z" fill="var(--forest)"/>
-          <path d="M0 300 C120 270 260 300 500 270 V400H0Z" fill="var(--fern)"/>
-          <g stroke="var(--sand)" stroke-width="5" stroke-linecap="round">
-            <path d="M40 330 V290 M110 325 V285 M180 322 V282 M250 320 V280 M320 318 V278 M390 318 V278 M460 320 V280"/>
-            <path d="M40 300 L460 290 M40 318 L460 308" stroke-width="4"/>
-          </g>
-        </g>
-        <g class="rainy">
-          <path d="M0 400 V210 H500 V400Z" fill="var(--forest)"/>
-          <path d="M50 215 L250 70 L450 215Z" fill="var(--fern)"/>
-          <path d="M50 215 L250 70 L450 215" fill="none" stroke="var(--sand)" stroke-width="6" stroke-linejoin="round"/>
-          <g stroke="var(--sage)" stroke-width="3" opacity=".7"><path d="M120 230 V400 M170 230 V400 M220 230 V400 M270 230 V400 M320 230 V400 M370 230 V400"/></g>
-          <rect x="205" y="290" width="90" height="110" fill="var(--deep)" rx="4"/>
-          <g aria-hidden="true">
-            <rect class="drop" style="--d:0" x="40" y="0" width="3" height="18" rx="1.5"/>
-            <rect class="drop" style="--d:.5" x="110" y="-40" width="3" height="18" rx="1.5"/>
-            <rect class="drop" style="--d:.2" x="190" y="-10" width="3" height="18" rx="1.5"/>
-            <rect class="drop" style="--d:.8" x="280" y="-30" width="3" height="18" rx="1.5"/>
-            <rect class="drop" style="--d:.35" x="350" y="0" width="3" height="18" rx="1.5"/>
-            <rect class="drop" style="--d:.65" x="420" y="-20" width="3" height="18" rx="1.5"/>
-            <rect class="drop" style="--d:.1" x="470" y="-50" width="3" height="18" rx="1.5"/>
-          </g>
-        </g>
-      </svg>
-    </div>
+    <div class="stage rv" id="stage" role="img" aria-label="Foto: die Wiese bei Sonne, bei Regen die Tenne">
+        <img class="s-sun" src="https://images.unsplash.com/photo-1787948204809-a7091601182f?auto=format&amp;fit=crop&amp;w=1000&amp;q=72" width="1000" height="800" alt="" loading="lazy" decoding="async">
+        <img class="s-rain" src="https://images.unsplash.com/photo-1766854766161-86ca70a0f245?auto=format&amp;fit=crop&amp;w=1000&amp;q=72" width="1000" height="800" alt="" loading="lazy" decoding="async">
+        <svg class="rain-fx" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="drop" style="--d:0" x="30" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.5" x="80" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.2" x="130" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.8" x="180" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.35" x="230" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.65" x="280" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.1" x="330" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.9" x="380" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.45" x="430" y="0" width="3" height="18" rx="1.5"/><rect class="drop" style="--d:0.7" x="470" y="0" width="3" height="18" rx="1.5"/></svg>
+      </div>
   </div>
 </section>
 
-<!-- 6. STIMMEN -->
-<section class="section" id="stimmen" aria-labelledby="h-stimmen">
+<section class="section dark" aria-labelledby="h-stimmen">
   <div class="wrap">
     <p class="eyebrow">Stimmen</p>
     <h2 class="big rv" id="h-stimmen">Das sagen die, die jede Woche kommen.</h2>
-
-    <figure class="voice-hero rv">
-      <blockquote>Hat sich nicht nach Arbeit angefühlt.</blockquote>
-      <figcaption>Sarah B.</figcaption>
-    </figure>
-
-    <div class="voices">
-      <figure class="voice rv"><blockquote>Wow. Des war heut voll die gute Stunde für mich/uns. Danke. Hat sich nicht nach Arbeit angefühlt.</blockquote><cite>Sarah B.</cite></figure>
-      <figure class="voice rv"><blockquote>Wir haben viel über uns mit unserem pelzigen Mitbewohner gelernt. Sehr zu empfehlen!</blockquote><cite>Markus B.</cite></figure>
-      <figure class="voice rv"><blockquote>Beste Hundeschule. Souveränes, liebevolles und auf jeden Hund und Halter bestens abgestimmtes Training. Und ein freundschaftliches, sogar fast familiäres Miteinander. Wir genießen unsere Samstage bei euch. Danke liebe Eva 😘</blockquote><cite>Sandra T.</cite></figure>
-      <figure class="voice rv"><blockquote>Ich bin sehr zufrieden. Mein Hund und ich haben sehr viel über Hunde und Menschen gelernt. Die familiäre Atmosphäre und der freundliche Umgang miteinander tun gut. Wir freuen uns immer auf die Trainingsstunde. Liebe Grüße, Petra</blockquote><cite>Petra K.</cite></figure>
-      <figure class="voice rv"><blockquote>Die beste Hundeschule jemals!! Super Training. Die beste Trainerin, die man haben kann. Meine Hunde lernen in einer schönen Umgebung und mit viel Geduld, sich zu benehmen 🙏🏼</blockquote><cite>Haruka N.</cite></figure>
-      <figure class="voice rv"><blockquote>Mega gut, souverän und top Service. Bin seit knapp 7 Monaten da und werde auch weiterhin kommen. Habe dort so viel über meinen Hund und mich gelernt. Einfach top</blockquote><cite>Mike K.</cite></figure>
-      <figure class="voice rv"><blockquote>Eine der besten Hundeschulen überhaupt. Hier wird Mensch wie Hund erzogen. Das Band, die Leine, muss für beide passen. Und hier lernt erst der Besitzer, dann der Hund. Auch ist es sehr familiär, hier wird man nicht einfach abgefertigt. Für Tratsch und Klatsch ist immer Zeit. Hier steckt sehr viel Liebe drin 🥰🐶🐕</blockquote><cite>Eva R.</cite></figure>
-      <figure class="voice rv"><blockquote>Gehe seit einem halben Jahr hin. Die Hunde bekommen eine sehr gute Ausbildung dort, der Umgang mit allen Leuten ist sehr herzlich. Und Eva ist ein wahrer Profi beim Hundetraining! Gute Einrichtungen, selbst bei Regen. Immer ein großer Spaß für Hund und Mensch.</blockquote><cite>Matthias G.</cite></figure>
-      <figure class="voice rv"><blockquote>Ich möchte Evas Hundeschule wärmstens empfehlen. Der Ort ist super für Hunde jeden Alters und Stils. Eva ist eine großartige Trainerin mit viel Wissen, aber noch wichtiger, eine tolle Person. Sie lässt jeden sich so willkommen fühlen wie in einer Familie. Unsere Frida freut sich immer, dorthin zu gehen und ihre tollen Hundefreunde zu treffen, und wir freuen uns auch, ihre super netten Besitzer kennenzulernen. Die Einrichtungen sind geräumig und für jedes Wetter gut organisiert, und die unglaubliche Aussicht auf unsere Allgäuer Alpen ist unschlagbar! Ein großartiger Ort.</blockquote><cite>Adriana C.</cite></figure>
+    <div class="voices home" style="margin-top:var(--s6)">
+      <figure class="voice rv"><blockquote>Hat sich nicht nach Arbeit angefühlt.</blockquote><header><span class="avatar" aria-hidden="true"><svg viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="95" r="44"/><path d="M14 250c0-66 38-104 86-104s86 38 86 104z"/></svg><b>S</b></span><!-- BEISPIEL: Platzhalter für Kundenfoto --><cite>Sarah B.</cite></header></figure><figure class="voice rv"><blockquote>Souveränes, liebevolles und auf jeden Hund und Halter bestens abgestimmtes Training.</blockquote><header><span class="avatar" aria-hidden="true"><svg viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="95" r="44"/><path d="M14 250c0-66 38-104 86-104s86 38 86 104z"/></svg><b>S</b></span><!-- BEISPIEL: Platzhalter für Kundenfoto --><cite>Sandra T.</cite></header></figure><figure class="voice rv"><blockquote>Sie lässt jeden sich so willkommen fühlen wie in einer Familie.</blockquote><header><span class="avatar" aria-hidden="true"><svg viewBox="0 0 200 250" aria-hidden="true"><circle cx="100" cy="95" r="44"/><path d="M14 250c0-66 38-104 86-104s86 38 86 104z"/></svg><b>A</b></span><!-- BEISPIEL: Platzhalter für Kundenfoto --><cite>Adriana C.</cite></header></figure>
     </div>
-    <!-- TODO: Link zu Google-Bewertungen einfügen, sobald vorhanden -->
+    <p class="rv"><a class="btn ghost" href="stimmen.html">Alle Stimmen lesen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></p>
   </div>
 </section>
-
-<!-- 7. ÜBER EVA -->
-<section class="section dark" id="eva" aria-labelledby="h-eva">
-  <div class="wrap about-grid">
-    <div class="photo-ph rv">
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path d="M0 330 C100 290 200 340 400 290 V500H0Z" fill="var(--forest)"/>
-        <path d="M0 400 C150 360 250 410 400 370 V500H0Z" fill="var(--deep)"/>
-        <circle cx="300" cy="120" r="50" fill="var(--sage)" opacity=".85"/>
-      </svg>
-      <!-- BEISPIEL: Platzhalter, ersetzen durch echte Fotos von Eva und ihren beiden Rottweilern -->
-      <p>Foto von Eva und ihren Rottweilern folgt</p>
-    </div>
-    <div>
-      <p class="eyebrow">Über Eva</p>
-      <h2 class="big rv" id="h-eva">Zwölf Jahre Lehrzeit. <em>Eine</em> Haltung.</h2>
-      <div class="prose rv" style="margin-top:var(--s4)">
-        <p class="lead">Das Ziel ist Lebensfreude. Eva Kupzok lebt im Allgäu an der Iller, mit ihrem Mann und zwei Rottweilern, die im Training mitarbeiten.</p>
-        <p>Die Begeisterung für Hunde begann bei den Hunden ihrer Großeltern. Mit 20 bekam sie eine Appenzeller Sennenhündin und lernte so einen erfahrenen Hundetrainer kennen. Er wurde über zwölf Jahre ihr Lehrmeister.</p>
-      </div>
-      <dl class="facts rv">
-        <div><dt>Haltung</dt><dd>Bindung und Vertrauen stehen im Mittelpunkt. Eva liest die Körpersprache des Hundes, arbeitet ohne Gewalt und ohne tierschutzrelevante Hilfsmittel und passt das Training nach dem Kennenlerngespräch an euch an.</dd></div>
-        <div><dt>Qualifikation</dt><dd>Sachkundenachweis für Hundeausbildung nach § 11 Abs. 1 Nr. 8 f Tierschutzgesetz.</dd></div>
-      </dl>
-      <!-- TODO Eva: Foto des Zertifikats einsetzen -->
-      <div class="cert rv"><p>Hier erscheint das Foto des Sachkundenachweises, sobald Eva es liefert.</p></div>
-      <p class="rv" style="margin-top:var(--s4)"><a class="btn" href="#anmelden">Eva kennenlernen: Gespräch vereinbaren</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 8. ANMELDEN / ANFAHRT -->
-<section class="section" id="anmelden" aria-labelledby="h-anmelden">
+<section class="section cta-band" aria-labelledby="h-cta">
   <div class="wrap">
-    <p class="eyebrow">Anmelden · Anfahrt · Kontakt</p>
-    <h2 class="big rv" id="h-anmelden">Schreib Eva kurz, was ihr braucht. Sie meldet sich persönlich.</h2>
-
-    <div class="signup-grid">
-      <div class="direct rv">
-        <a class="phone" href="tel:+4915234124401">0152/34124401</a>
-        <div class="btn-row">
-          <a class="btn" href="tel:+4915234124401">Eva anrufen</a>
-          <a class="btn ghost" href="https://wa.me/4915234124401" rel="noopener">WhatsApp schreiben</a>
-        </div>
-        <address class="address">
-          <strong>Evas Hundeschule</strong>
-          Gries 1<br>87452 Altusried/Krugzell
-          <p><a class="tlink" href="https://www.google.com/maps/search/?api=1&query=Gries+1%2C+87452+Altusried" rel="noopener" target="_blank">Route planen (öffnet Google Maps)</a></p>
-          <!-- TODO Eva: Wegbeschreibung (zwei Sätze) und Parkhinweis; E-Mail-Adresse klären (.com oder .de) -->
-          <p>Wegbeschreibung und Parkhinweis ergänzt Eva in Kürze.</p>
-        </address>
-      </div>
-
-      <form id="form" class="rv" novalidate aria-labelledby="h-form">
-        <h3 id="h-form">Kennenlerngespräch anfragen</h3>
-        <div class="fields">
-          <div class="field">
-            <label for="f-name">Dein Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
-            <p class="err" id="e-name">Bitte sag uns, wie du heißt.</p>
-          </div>
-          <div class="field">
-            <label for="f-dog">Name und Alter deines Hundes</label>
-            <input id="f-dog" name="dog" type="text" placeholder="z. B. Frida, 2 Jahre" required aria-describedby="e-dog">
-            <p class="err" id="e-dog">Bitte nenne Name und Alter deines Hundes.</p>
-          </div>
-          <div class="field">
-            <label for="f-topic">Was suchst du?</label>
-            <select id="f-topic" name="topic" required aria-describedby="e-topic">
-              <option value="">Bitte wählen</option>
-              <option>Welpenstunde</option>
-              <option>Gruppenstunde</option>
-              <option>Einzelstunde</option>
-              <option>Anderes</option>
-            </select>
-            <p class="err" id="e-topic">Bitte wähle ein Anliegen aus.</p>
-          </div>
-          <div class="field">
-            <label for="f-contact">Telefon oder E-Mail <span class="hint">(damit Eva dich erreicht)</span></label>
-            <input id="f-contact" name="contact" type="text" autocomplete="email" required aria-describedby="e-contact">
-            <p class="err" id="e-contact">Bitte gib eine Telefonnummer oder eine gültige E-Mail an.</p>
-          </div>
-          <div class="field">
-            <label for="f-msg">Was beschäftigt euch? <span class="hint">(optional)</span></label>
-            <textarea id="f-msg" name="msg"></textarea>
-          </div>
-          <div class="field">
-            <div class="check">
-              <input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="e-privacy">
-              <label for="f-privacy">Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden. <a href="#datenschutz" class="tlink">Datenschutz</a></label>
-            </div>
-            <p class="err" id="e-privacy">Bitte stimme der Verwendung deiner Angaben zu.</p>
-          </div>
-          <div class="form-actions">
-            <button class="btn" type="submit">Anfrage an Eva senden</button>
-            <p class="form-status" id="form-status" role="alert"></p>
-          </div>
-        </div>
-        <div class="success" id="success" role="status" tabindex="-1">
-          <h4>Fast geschafft.</h4>
-          <p>Deine Anfrage ist vorbereitet. Ein Klick auf den Button öffnet WhatsApp mit deinem Text, dann geht sie direkt an Eva.</p>
-          <a class="btn" id="wa-send" href="https://wa.me/4915234124401" rel="noopener">In WhatsApp an Eva senden</a>
-        </div>
-      </form>
+    <p class="eyebrow">Der erste Schritt</p>
+    <h2 class="big rv" id="h-cta">Lust auf ein Kennenlerngespräch?</h2>
+    <p class="lead rv" style="margin-top:var(--s3)">Schreib Eva kurz, was ihr braucht. Sie meldet sich persönlich.</p>
+    <div class="btn-row rv">
+      <a class="btn" href="kontakt.html#anmelden">Nachricht schreiben <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="https://wa.me/4915234124401" rel="noopener">WhatsApp/Anruf 0152/34124401</a>
     </div>
   </div>
 </section>
-
 </main>
-
-<!-- FOOTER -->
 <footer>
   <div class="wrap">
     <p class="foot-big">Das Ziel ist Lebensfreude.</p>
@@ -716,125 +201,22 @@ footer address{font-style:normal}
       </div>
       <div>
         <h2>Seiten</h2>
-        <a href="#training">Training</a><br>
-        <a href="#ablauf">So läuft's ab</a><br>
-        <a href="#eva">Über Eva</a><br>
-        <a href="#stimmen">Stimmen</a>
+        <a href="training.html">Training</a><br><a href="ablauf.html">So läuft's ab</a><br><a href="ueber-eva.html">Über Eva</a><br><a href="stimmen.html">Stimmen</a><br><a href="kontakt.html">Anfahrt &amp; Kontakt</a>
       </div>
       <div>
         <h2>Rechtliches</h2>
-        <!-- PLATZHALTER: auf echte Seiten verlinken, sobald Impressum und Datenschutzerklärung vorliegen -->
-        <a href="#impressum" id="impressum">Impressum</a><br>
-        <a href="#datenschutz" id="datenschutz">Datenschutz</a>
+        <!-- PLATZHALTER: Impressum und Datenschutzerklärung müssen noch erstellt werden -->
+        <a href="impressum.html">Impressum</a><br>
+        <a href="datenschutz.html">Datenschutz</a>
       </div>
     </div>
-    <p class="legal">© <span id="year">2026</span> Evas Hundeschule · Eva Kupzok</p>
+    <details class="credits">
+      <summary>Bildnachweis</summary>
+      <p>Fotos von <a href="https://unsplash.com/?utm_source=evas_hundeschule&amp;utm_medium=referral">Unsplash</a>: Anjith Paul, Caleb Wright, Dogfluence.com, Domenico Adornato, Jan Allbeck, Kamil Klyta, Mia Anderson, Nikola Mihajloski, Richard Brutyo, Roger Chapman, Sydney Moore, Tushar Mahajan, Vito Natale. Sie sind Platzhalter und werden durch eigene Fotos von Eva ersetzt.</p>
+    </details>
+    <p class="legal">© <span class="year">2026</span> Evas Hundeschule · Eva Kupzok</p>
   </div>
 </footer>
-
-<script>
-(function(){
-  var d=document, root=d.documentElement;
-  root.classList.add('js');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Menü (mobil) */
-  var burger=d.querySelector('.burger'), menu=d.getElementById('menu');
-  function setMenu(open){
-    menu.classList.toggle('open',open);
-    burger.setAttribute('aria-expanded',open);
-    burger.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
-  }
-  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
-  menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
-
-  /* Einblenden beim Scrollen, gestaffelt */
-  var items=[].slice.call(d.querySelectorAll('.rv'));
-  if('IntersectionObserver' in window && !reduce){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-    items.forEach(function(el){io.observe(el)});
-  } else items.forEach(function(el){el.classList.add('in')});
-
-  /* Leinen-Fortschritt + aktive Menüpunkte */
-  var leash=d.getElementById('leash'), links=[].slice.call(menu.querySelectorAll('a:not(.btn)')), ticking=false;
-  var secs=links.map(function(a){return d.querySelector(a.getAttribute('href'))});
-  function onScroll(){
-    var h=root.scrollHeight-innerHeight;
-    leash.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')';
-    var y=scrollY+innerHeight*.35, cur=-1;
-    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
-    links.forEach(function(a,i){a.toggleAttribute('aria-current',i===cur);if(i===cur)a.setAttribute('aria-current','true')});
-    ticking=false;
-  }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
-  onScroll();
-
-  /* Wetter-Schalter */
-  var stage=d.getElementById('stage'), bs=d.getElementById('b-sun'), br=d.getElementById('b-rain');
-  function weather(rain){
-    stage.classList.toggle('rain',rain);
-    bs.setAttribute('aria-pressed',!rain); br.setAttribute('aria-pressed',rain);
-    d.getElementById('p-sun').classList.toggle('on',!rain);
-    d.getElementById('p-rain').classList.toggle('on',rain);
-  }
-  bs.addEventListener('click',function(){weather(false)});
-  br.addEventListener('click',function(){weather(true)});
-
-  /* Anmelde-Buttons übernehmen das gewählte Angebot ins Formular */
-  var topic=d.getElementById('f-topic');
-  d.querySelectorAll('[data-topic]').forEach(function(a){
-    a.addEventListener('click',function(){topic.value=a.getAttribute('data-topic')});
-  });
-
-  /* Formular */
-  var form=d.getElementById('form'), status=d.getElementById('form-status'), ok=d.getElementById('success');
-  var rules={
-    name:function(v){return v.trim().length>1},
-    dog:function(v){return v.trim().length>1},
-    topic:function(v){return v!==''},
-    contact:function(v){v=v.trim();return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||v.replace(/[^\d]/g,'').length>=6&&/^[\d\s+()\/-]+$/.test(v)},
-    privacy:function(v,el){return el.checked}
-  };
-  function field(id){return d.getElementById(id)}
-  var map={name:'f-name',dog:'f-dog',topic:'f-topic',contact:'f-contact',privacy:'f-privacy'};
-  function check(key){
-    var el=field(map[key]), good=rules[key](el.value,el), wrap=el.closest('.field');
-    wrap.classList.toggle('bad',!good);
-    el.setAttribute('aria-invalid',!good);
-    return good;
-  }
-  Object.keys(map).forEach(function(k){
-    var el=field(map[k]);
-    el.addEventListener('blur',function(){check(k)});
-    el.addEventListener('input',function(){if(el.closest('.field').classList.contains('bad'))check(k)});
-    el.addEventListener('change',function(){if(el.closest('.field').classList.contains('bad'))check(k)});
-  });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var bad=Object.keys(map).filter(function(k){return !check(k)});
-    if(bad.length){
-      status.textContent='Bitte prüfe die markierten Felder ('+bad.length+').';
-      field(map[bad[0]]).focus();
-      return;
-    }
-    status.textContent='';
-    var msg='Hallo Eva, ich möchte ein Kennenlerngespräch vereinbaren.\n'+
-      'Name: '+field('f-name').value.trim()+'\n'+
-      'Hund: '+field('f-dog').value.trim()+'\n'+
-      'Anliegen: '+field('f-topic').value+'\n'+
-      'Erreichbar unter: '+field('f-contact').value.trim()+
-      (field('f-msg').value.trim()?'\nNachricht: '+field('f-msg').value.trim():'');
-    d.getElementById('wa-send').href='https://wa.me/4915234124401?text='+encodeURIComponent(msg);
-    form.classList.add('sent');
-    ok.classList.add('show');
-    ok.focus();
-  });
-
-  d.getElementById('year').textContent=new Date().getFullYear();
-})();
-</script>
+<script src="assets/app.js" defer></script>
 </body>
 </html>
