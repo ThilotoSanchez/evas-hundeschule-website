@@ -55,19 +55,11 @@
 <section class="section" aria-labelledby="h-over">
   <div class="wrap">
     <h2 class="big rv" id="h-over">Alle Angebote auf einen Blick.</h2>
-    <ul class="rows compact" style="margin-top:var(--s5)">
-      <li class="row rv"><div class="price">10&nbsp;€<small>pro Stunde</small></div>
-        <div><h3>Welpenstunde</h3><p>Ruhig starten, ganz im Tempo des Welpen.</p></div>
-        <div class="when">Fr 17 Uhr<br>Sa 10 Uhr<span>Gruppe, 3 bis 10 Teams</span></div>
-        <a class="btn ghost" href="#welpen">Details ansehen</a></li>
-      <li class="row rv"><div class="price">25&nbsp;€<small>pro Stunde</small></div>
-        <div><h3>Junghunde bis ins hohe Alter</h3><p>Gruppenstunde in kleiner Runde.</p></div>
-        <div class="when">Fr 17 Uhr<br>Sa 10 Uhr<span>Gruppe, 3 bis 10 Teams</span></div>
-        <a class="btn ghost" href="#gruppe">Details ansehen</a></li>
-      <li class="row rv"><div class="price">50&nbsp;€<small>pro Stunde</small></div>
-        <div><h3>Einzelstunde</h3><p>Nur ihr und Eva, auch als Hausbesuch.</p></div>
-        <div class="when">Nach Absprache<span>Hausbesuch: Preis auf Anfrage</span></div>
-        <a class="btn ghost" href="#einzel">Details ansehen</a></li>
+    <ul class="offer-list rv" style="margin-top:var(--s5)">
+      <li><a href="#welpen"><span class="n">Welpenstunde</span><span class="t">Fr 17 Uhr · Sa 10 Uhr</span><span class="p">10 € pro Stunde</span></a></li>
+      <li><a href="#gruppe"><span class="n">Junghunde bis ins hohe Alter</span><span class="t">Fr 17 Uhr · Sa 10 Uhr</span><span class="p">25 € pro Stunde</span></a></li>
+      <li><a href="#einzel"><span class="n">Einzelstunde</span><span class="t">Nach Absprache</span><span class="p">50 € pro Stunde</span></a></li>
+      <li><a href="#spezielles"><span class="n">Agility, Fährte, Begleithund</span><span class="t">Agility: Mi 18 Uhr, nur im Sommer</span><span class="p">Preis bei Eva erfragen</span></a></li>
     </ul>
     <!-- TODO Eva: Preise pro Stunde und Dauer einer Stunde bestätigen; Preise und Termine für Hausbesuch, Agility, Fährte, Begleithund -->
     <p class="tbc rv">Alle Preise gelten pro Stunde. Die genaue Dauer und die offenen Preise teilt Eva dir im Kennenlerngespräch mit.</p>
@@ -91,7 +83,7 @@
       <div class="pricebox rv">
         <div class="amount">10&nbsp;€<small>pro Stunde</small></div>
         <ul><li>Gruppe mit 3 bis 10 Teams</li><li>Fr 17 Uhr oder Sa 10 Uhr</li></ul>
-        <a class="btn" href="kontakt.html?thema=Welpenstunde#anmelden">Platz in der Welpenstunde anfragen</a>
+        <a class="btn" href="kontakt.html#anmelden">Platz in der Welpenstunde anfragen</a>
       </div>
     </div>
     <div class="offer-media">
@@ -117,7 +109,7 @@
       <div class="pricebox rv">
         <div class="amount">25&nbsp;€<small>pro Stunde</small></div>
         <ul><li>Gruppe mit 3 bis 10 Teams</li><li>Fr 17 Uhr oder Sa 10 Uhr</li></ul>
-        <a class="btn" href="kontakt.html?thema=Gruppenstunde#anmelden">Platz in der Gruppenstunde anfragen</a>
+        <a class="btn" href="kontakt.html#anmelden">Platz in der Gruppenstunde anfragen</a>
       </div>
     </div>
     <div class="offer-media pair offer-media-flip">
@@ -140,7 +132,7 @@
       <div class="pricebox rv">
         <div class="amount">50&nbsp;€<small>pro Einzelstunde</small></div>
         <ul><li>Termin nach Absprache</li><li>Hausbesuch: Preis auf Anfrage</li></ul>
-        <a class="btn" href="kontakt.html?thema=Einzelstunde#anmelden">Termin anfragen</a>
+        <a class="btn" href="kontakt.html#anmelden">Termin anfragen</a>
       </div>
     </div>
     <div class="offer-media">
@@ -161,7 +153,7 @@
           <article class="rv"><h3>Fährtentraining</h3><p>Den Hund mit der Nase arbeiten lassen. Preis und Termin: bei Eva erfragen.</p></article>
           <article class="rv"><h3>Begleithund</h3><p>Training für den entspannten Alltag, auf Wunsch mit Prüfung. Preis und Termin: bei Eva erfragen.</p></article>
         </div>
-        <p class="rv" style="margin-top:var(--s4)"><a class="btn" href="kontakt.html?thema=Anderes#anmelden">Termin anfragen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></p>
+        <p class="rv" style="margin-top:var(--s4)"><a class="btn" href="kontakt.html#anmelden">Termin anfragen <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a></p>
       </div>
       <div class="offer-media pair">
         <figure class="photo r-34 round-l rv "><img src="https://images.unsplash.com/photo-1633093475145-c5071c0f22be?auto=format&amp;fit=crop&amp;w=700&amp;q=72" width="700" height="933" alt="Ein Hund springt bei einer Agility-Übung über eine Hürde" loading="lazy" decoding="async"></figure>
@@ -174,10 +166,10 @@
   <div class="wrap">
     <p class="eyebrow">Der erste Schritt</p>
     <h2 class="big rv" id="h-cta">Lust auf ein Kennenlerngespräch?</h2>
-    <p class="lead rv" style="margin-top:var(--s3)">Schreib Eva kurz, was ihr braucht. Sie meldet sich persönlich.</p>
+    <p class="lead rv" style="margin-top:var(--s3)">Schreib Eva bei WhatsApp oder ruf sie an. Sie meldet sich persönlich.</p>
     <div class="btn-row rv">
-      <a class="btn" href="kontakt.html#anmelden">Nachricht schreiben <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
-      <a class="btn ghost" href="https://wa.me/4915234124401" rel="noopener">WhatsApp/Anruf 0152/34124401</a>
+      <a class="btn" href="https://wa.me/4915234124401?text=Hallo%20Eva%2C%20ich%20m%C3%B6chte%20ein%20Kennenlerngespr%C3%A4ch%20vereinbaren." rel="noopener">WhatsApp schreiben <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="tel:+4915234124401">Anrufen 0152/34124401</a>
     </div>
   </div>
 </section>
@@ -190,7 +182,7 @@
         <h2>Evas Hundeschule</h2>
         <address>Gries 1<br>87452 Altusried/Krugzell<br>
         <a href="tel:+4915234124401">0152/34124401</a><br>
-        <a href="https://wa.me/4915234124401" rel="noopener">WhatsApp schreiben</a></address>
+        <a href="https://wa.me/4915234124401?text=Hallo%20Eva%2C%20ich%20m%C3%B6chte%20ein%20Kennenlerngespr%C3%A4ch%20vereinbaren." rel="noopener">WhatsApp schreiben</a></address>
       </div>
       <div>
         <h2>Seiten</h2>
