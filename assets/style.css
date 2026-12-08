@@ -403,7 +403,7 @@ footer address{font-style:normal}
 @media (min-width:56rem){.offer{grid-template-columns:1fr 1fr;gap:var(--s8);align-items:start}.offer.flip .offer-media{order:-1}}
 .offer-media{display:grid;gap:var(--s2)}
 .offer-media.pair{grid-template-columns:1fr 1fr;align-items:start}
-.offer-media.pair .photo:nth-child(2){margin-top:var(--s5)}
+.offer-media.pair .photo:nth-child(even){margin-top:var(--s5)}
 .sub{font:600 var(--t-h3)/1.1 var(--f-display);margin-top:var(--s4)}
 .checks{display:grid;gap:var(--s1);margin-top:var(--s2)}
 .checks li{position:relative;padding-left:2rem}
@@ -469,3 +469,7 @@ h1,h2,h3{overflow-wrap:break-word}
 @media (min-width:48rem){.offer-list .p{text-align:right}}
 .pricebox .amount{font:600 1.5rem/1.2 var(--f-display);letter-spacing:0}
 .pricebox .amount small{font-size:1rem}
+
+/* Desktop: drei Stimmen nebeneinander, zusätzliche Bilder nur ab Desktop */
+@media (min-width:56rem){.voices.home{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5);align-items:start}}
+@media (max-width:55.99rem){.desk-only{display:none}}
