@@ -473,3 +473,4 @@ h1,h2,h3{overflow-wrap:break-word}
 /* Desktop: drei Stimmen nebeneinander, zusätzliche Bilder nur ab Desktop */
 @media (min-width:56rem){.voices.home{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s5);align-items:start}}
 @media (max-width:55.99rem){.desk-only{display:none}}
+.voices.home .voice blockquote{font-size:1.0625rem}
