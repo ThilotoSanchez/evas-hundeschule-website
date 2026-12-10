@@ -110,19 +110,19 @@ h2.big em,.hero h1 em{font-style:italic;font-weight:400}
 .menu a:not(.btn):hover::after,.menu a[aria-current="true"]::after{transform:scaleX(1)}
 .menu a:not(.btn):active{opacity:.7}
 .menu .btn{min-height:2.75rem;padding:.5rem 1.25rem;font-size:1.2rem}
-.burger{display:none;width:2.75rem;height:2.75rem;border:0;border-radius:var(--r-s);background:transparent;color:inherit;cursor:pointer;place-items:center}
+.burger{display:none;width:2.75rem;height:2.75rem;border:0;border-radius:var(--r-s);background:transparent;color:inherit;cursor:pointer;padding:0;flex-shrink:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .burger:hover{background:var(--line-light)}
 .burger:active{transform:scale(.94)}
-.burger span{display:block;width:1.5rem;height:2px;background:currentColor;margin:.3rem auto;transition:transform .3s var(--ease),opacity .2s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(.5rem) rotate(45deg)}
+.burger span{display:block;width:1.5rem;height:2px;background:currentColor;transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-.5rem) rotate(-45deg)}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 /* Leinen-Fortschritt: die Linie wächst, je weiter ihr lest */
 .leash{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--forest)}
 .leash i{position:absolute;inset:0;background:var(--sage);transform:scaleX(0);transform-origin:left}
 
 @media (max-width:56rem){
-  .burger{display:grid}
+  .burger{display:flex}
   .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);padding:var(--s2) var(--gutter) var(--s4);border-top:1px solid var(--line-light);
     opacity:0;visibility:hidden;transform:translateY(-.75rem);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
   .menu.open{opacity:1;visibility:visible;transform:none}
