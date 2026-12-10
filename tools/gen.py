@@ -20,6 +20,13 @@ IMG = {
  "anfahrt": ("1782543612771-ea54d1b2beaa", "Anjith Paul"),
  "berge":   ("1765195185934-bfc4dc6e0ee0", "Domenico Adornato"),
 }
+# Eigene Fotos von Eva (images/NAME.jpg 1000 px breit, images/NAME-600.jpg 600 px breit)
+LOCAL = {
+ "bank":  ("eva-mit-hunden-bank", 1000, 1333, "Eva sitzt lächelnd im Gras, um sie herum fünf große Hunde vor einer Bank unter einem Baum", "50% 75%"),
+ "haus":  ("gruppe-vor-dem-haus", 1000, 1333, "Hundehalter mit ihren Hunden stehen auf der sonnigen Wiese vor dem Haus der Hundeschule", "50% 70%"),
+ "welpentraining": ("welpentraining-dackelwelpe", 1000, 1333, "Eine Trainerin hockt auf der Wiese und übt mit einem jungen Dackelwelpen an der Leine", "50% 65%"),
+ "uebung": ("gruppe-uebung-wiese", 1000, 1333, "Mehrere Teams üben auf der Wiese der Hundeschule, die Hunde warten ruhig neben ihren Menschen", "50% 55%"),
+}
 TEL = "0152/34124401"
 TEL_HREF = "tel:+4915234124401"
 WA = "https://wa.me/4915234124401"
@@ -51,6 +58,18 @@ def img(key, w, h, alt, eager=False, cls=""):
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
     return f'<img{c} src="{U}{pid}?auto=format&amp;fit=crop&amp;w={w}&amp;q=72" width="{w}" height="{h}" alt="{html.escape(alt)}" {load}>'
+
+
+def limg(key, sizes="(min-width:56rem) 40vw, 100vw", eager=False, cls="", alt=None):
+    name, w, h, a, pos = LOCAL[key]
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="images/{name}.jpg" srcset="images/{name}-600.jpg 600w, images/{name}.jpg {w}w" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{html.escape(alt or a)}" style="object-position:{pos}" {load}>')
+
+
+def lphoto(key, ratio="r-54", shape="", eager=False, extra="", sizes="(min-width:56rem) 40vw, 100vw"):
+    return f'<figure class="photo {ratio} {shape} {extra}">{limg(key, sizes, eager)}</figure>'
 
 
 def photo(key, w, h, alt, ratio="r-54", shape="", eager=False, extra=""):
@@ -148,7 +167,7 @@ def foot():
     </div>
     <details class="credits">
       <summary>Bildnachweis</summary>
-      <p>Fotos von <a href="https://unsplash.com/?utm_source=evas_hundeschule&amp;utm_medium=referral">Unsplash</a>: {names}. Sie sind Platzhalter und werden durch eigene Fotos von Eva ersetzt.</p>
+      <p>Fotos von <a href="https://unsplash.com/?utm_source=evas_hundeschule&amp;utm_medium=referral">Unsplash</a>: {names}. Die Fotos von Eva, ihren Hunden und der Hundeschule sind eigene Aufnahmen; die übrigen Unsplash-Fotos sind Platzhalter und werden nach und nach ersetzt.</p>
     </details>
     <p class="legal">© <span class="year">2026</span> Evas Hundeschule · Eva Kupzok</p>
   </div>
@@ -218,7 +237,7 @@ def index():
       </div>
       <p class="note">Altusried/Krugzell · Gruppen mit 3 bis 10 Teams · Freitag und Samstag</p>
     </div>
-    {photo("hero", 900, 1100, "Mensch und Hund gehen entspannt nebeneinander auf einem Bergpfad", "r-54", "arch hero-photo", eager=True)}
+    {lphoto("bank", "r-54", "arch hero-photo", eager=True, sizes="(min-width:56rem) 32rem, 100vw")}
   </div>
   <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" width="1440" height="520">
@@ -241,11 +260,11 @@ def index():
     <h2 class="big rv" id="h-angebot">Eine Stunde, die zu euch passt.</h2>
     <div class="bento">
       <a class="tile big rv" href="training.html#gruppe">
-        {img("gruppe", 900, 900, "Mehrere Hunde stehen entspannt zusammen auf einer Wiese")}
+        {limg("haus", sizes="(min-width:56rem) 50vw, 100vw")}
         <div class="tile-body"><h3>Junghunde bis ins hohe Alter</h3><p>Es ist nie zu spät. Gruppenstunde in kleiner Runde, mit 3 bis 10 Teams.</p><span class="go">Mehr zur Gruppenstunde {ARROW}</span></div>
       </a>
       <a class="tile rv" style="--i:1" href="training.html#welpen">
-        {img("welpe", 700, 560, "Ein neugieriger Welpe liegt im Gras")}
+        {limg("welpentraining", sizes="(min-width:56rem) 30vw, 100vw")}
         <div class="tile-body"><h3>Welpenstunde</h3><p>Ruhig starten. Welpen lernen die Welt kennen, ganz in ihrem Tempo.</p><span class="go">Mehr zur Welpenstunde {ARROW}</span></div>
       </a>
       <a class="tile rv" style="--i:2" href="training.html#einzel">
@@ -277,7 +296,7 @@ def index():
 <section class="section" aria-labelledby="h-eva">
   <div class="wrap eva-grid">
     <div class="eva-photos rv">
-      {ph("person", "Foto von Eva folgt", "r-45", "arch main")}
+      {lphoto("bank", "r-45", "arch main", sizes="(min-width:56rem) 30vw, 100vw")}
       {ph("dog", "", "r-45", "mini a sm")}
     </div>
     <div>
@@ -360,7 +379,7 @@ def training():
         <a class="chip" href="#einzel">Einzelstunde</a><a class="chip" href="#spezielles">Agility, Fährte, Begleithund</a>
       </nav>
     </div>
-    {photo("welpen2", 700, 560, "Mehrere Welpen laufen durch das Gras", "r-54", "round-l side")}
+    {lphoto("welpentraining", "r-54", "round-l side", sizes="(min-width:56rem) 24rem, 100vw")}
   </div>
   {wave()}
 </section>
@@ -400,7 +419,7 @@ def training():
       </div>
     </div>
     <div class="offer-media">
-      {photo("welpen2", 900, 720, "Zwei Welpen spielen vorsichtig auf der Wiese", "r-54", "round-l rv")}
+      {lphoto("welpentraining", "r-54", "round-l rv", sizes="(min-width:56rem) 40vw, 100vw")}
       {photo("welpe", 900, 720, "Ein Welpe liegt neugierig im Gras", "r-54", "round-l rv")}
     </div>
   </div>
@@ -426,7 +445,7 @@ def training():
       </div>
     </div>
     <div class="offer-media pair offer-media-flip">
-      {photo("gruppe", 700, 933, "Mehrere Hunde stehen entspannt auf einer Wiese", "r-34", "round-l rv")}
+      {lphoto("uebung", "r-34", "round-l rv", sizes="(min-width:56rem) 20vw, 50vw")}
       {photo("senior", 700, 933, "Ein grauer Senior-Hund mit wachen Augen im Gras", "r-34", "round-l rv")}
       {photo("hero", 700, 933, "Mensch und Hund gehen entspannt nebeneinander auf einem Bergpfad", "r-34", "round-l rv desk-only")}
       {photo("bindung", 700, 933, "Eine Frau sitzt im Gras und spielt mit ihrem Hund", "r-34", "round-l rv desk-only")}
@@ -514,13 +533,13 @@ def ablauf():
         <div><span class="num">2</span><h2>Euer Plan</h2>
           <p class="lead">Eva sagt, welche Stunde zu euch passt, Gruppe oder Einzelstunde, und was ihr als Erstes übt.</p>
           <p style="margin-top:var(--s3)"><a class="tlink" href="training.html">Alle Stunden im Überblick</a></p></div>
-        {photo("gruppe", 900, 720, "Mehrere Hunde stehen entspannt zusammen auf einer Wiese", "r-54", "round-l")}
+        {lphoto("haus", "r-54", "round-l", sizes="(min-width:56rem) 40vw, 100vw")}
       </article>
       <article class="big-step rv">
         <div><span class="num">3</span><h2>Training</h2>
           <p class="lead">Ihr startet auf der Wiese oder in der Tenne, in eurem Tempo.</p>
           <p style="margin-top:var(--s2);max-width:44ch">Gruppen haben 3 bis 10 Teams und treffen sich freitags um 17 Uhr und samstags um 10 Uhr.</p></div>
-        {photo("wiese", 900, 720, "Eingezäunte Wiese im Allgäu mit Bergen im Hintergrund", "r-54", "round-l")}
+        {lphoto("uebung", "r-54", "round-l", sizes="(min-width:56rem) 40vw, 100vw")}
       </article>
     </div>
   </div>
@@ -554,7 +573,7 @@ def ueber_eva():
       <h1 id="h-page">Das Ziel ist <em>Lebensfreude.</em></h1>
       <p class="lead">Eva Kupzok lebt im Allgäu an der Iller, mit ihrem Mann und ihrem Rottweiler Chito, der im Training mitarbeitet.</p>
     </div>
-    {ph("person", "Foto von Eva folgt", "r-45", "arch side")}
+    {lphoto("bank", "r-45", "arch side", sizes="(min-width:56rem) 24rem, 100vw")}
   </div>
   {wave()}
 </section>
@@ -675,7 +694,7 @@ def kontakt():
       <h1 id="h-page">Ruf Eva einfach <em>an.</em></h1>
       <p class="lead">Eva ist am besten telefonisch erreichbar. Wenn sie gerade nicht rangehen kann, ruft sie zurück.</p>
     </div>
-    {ph("person", "Foto von Eva folgt", "r-45", "arch side")}
+    {lphoto("bank", "r-45", "arch side", sizes="(min-width:56rem) 24rem, 100vw")}
   </div>
   {wave()}
 </section>
