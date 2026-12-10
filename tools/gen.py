@@ -4,21 +4,16 @@
 import os, html
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-U = "https://images.unsplash.com/photo-"
-IMG = {
- "hero":    ("1632739773321-0b7eb2606a97", "Nikola Mihajloski"),
- "welpe":   ("1562176566-73c303ac1617", "Mia Anderson"),
- "welpen2": ("1694895070352-44c513812a2b", "Caleb Wright"),
- "gruppe":  ("1776821878780-183d54e064cb", "Vito Natale"),
- "leckerli":("1741942731788-5712579ebb16", "Dogfluence.com"),
- "bindung": ("1551779891-b83901e1f8b3", "Richard Brutyo"),
- "tenne":   ("1766854766161-86ca70a0f245", "Jan Allbeck"),
- "senior":  ("1775421263510-5c9caf7f4c27", "Kamil Klyta"),
- "agility": ("1633093475145-c5071c0f22be", "Roger Chapman"),
- "faehrte": ("1763569673263-cbce1f0598f2", "Sydney Moore"),
- "wiese":   ("1787948204809-a7091601182f", "Tushar Mahajan"),
- "anfahrt": ("1782543612771-ea54d1b2beaa", "Anjith Paul"),
- "berge":   ("1765195185934-bfc4dc6e0ee0", "Domenico Adornato"),
+IMG = {  # Schlüssel: (Dateiname in images/, Fotograf:in auf Unsplash)
+ "hero": ("mensch-und-hund-auf-bergpfad", "Nikola Mihajloski"),
+ "welpe": ("welpe-liegt-im-gras", "Mia Anderson"),
+ "leckerli": ("hund-wartet-auf-leckerli", "Dogfluence.com"),
+ "bindung": ("frau-spielt-mit-hund-im-gras", "Richard Brutyo"),
+ "tenne": ("holztenne-innenraum", "Jan Allbeck"),
+ "senior": ("grauer-senior-hund", "Kamil Klyta"),
+ "agility": ("hund-springt-ueber-agility-huerde", "Roger Chapman"),
+ "faehrte": ("hund-mit-nase-am-boden-faehrte", "Sydney Moore"),
+ "anfahrt": ("landstrasse-zwischen-wiesen-und-bergen", "Anjith Paul"),
 }
 # Eigene Fotos von Eva (images/NAME.jpg 1000 px breit, images/NAME-600.jpg 600 px breit)
 LOCAL = {
@@ -57,10 +52,11 @@ HOME_VOICES = [VOICES[4], VOICES[6], VOICES[2]]  # Haruka N., Eva R., Sandra T. 
 
 
 def img(key, w, h, alt, eager=False, cls=""):
-    pid = IMG[key][0]
+    name = IMG[key][0]
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="{U}{pid}?auto=format&amp;fit=crop&amp;w={w}&amp;q=72" width="{w}" height="{h}" alt="{html.escape(alt)}" {load}>'
+    return (f'<img{c} src="images/{name}.jpg" srcset="images/{name}-600.jpg 600w, images/{name}.jpg 1000w" '
+            f'sizes="(min-width:56rem) 40vw, 100vw" width="{w}" height="{h}" alt="{html.escape(alt)}" {load}>')
 
 
 def limg(key, sizes="(min-width:56rem) 40vw, 100vw", eager=False, cls="", alt=None):
@@ -68,7 +64,7 @@ def limg(key, sizes="(min-width:56rem) 40vw, 100vw", eager=False, cls="", alt=No
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
     return (f'<img{c} src="images/{name}.jpg" srcset="images/{name}-600.jpg 600w, images/{name}.jpg {w}w" sizes="{sizes}" '
-            f'width="{w}" height="{h}" alt="{html.escape(alt or a)}" style="object-position:{pos}" {load}>')
+            f'width="{w}" height="{h}" alt="{html.escape(alt if alt is not None else a)}" style="object-position:{pos}" {load}>')
 
 
 def lphoto(key, ratio="r-54", shape="", eager=False, extra="", sizes="(min-width:56rem) 40vw, 100vw"):
