@@ -23,11 +23,11 @@ IMG = {
 # Eigene Fotos von Eva (images/NAME.jpg 1000 px breit, images/NAME-600.jpg 600 px breit)
 LOCAL = {
  "bank":  ("eva-mit-hunden-bank", 1000, 1333, "Eva sitzt lächelnd im Gras, um sie herum fünf große Hunde vor einer Bank unter einem Baum", "50% 75%"),
- "haus":  ("gruppe-vor-dem-haus", 1000, 1333, "Hundehalter mit ihren Hunden stehen auf der sonnigen Wiese vor dem Haus der Hundeschule", "50% 70%"),
+ "haus":  ("gruppe-vor-dem-haus", 1000, 1333, "Hundehalter mit ihren Hunden stehen auf der sonnigen Wiese vor dem Haus der Hundeschule", "50% 40%"),
  "welpentraining": ("welpentraining-dackelwelpe", 1000, 1333, "Eine Trainerin hockt auf der Wiese und übt mit einem jungen Dackelwelpen an der Leine", "50% 65%"),
  "eva": ("eva-mit-rottweiler", 952, 956, "Eva kniet im Freien und hat den Arm um ihren Rottweiler gelegt, beide schauen freundlich in die Kamera", "50% 40%"),
  "geschichte": ("eva-und-freundin-mit-chihuahua", 1000, 750, "Zwei lachende Frauen halten einen kleinen beigen Chihuahua im Arm, im Hintergrund ein Haus", "50% 40%"),
- "kontakt": ("frau-mit-rottweiler-und-welpe", 1000, 1333, "Eine Frau mit Kappe hockt im Herbstlaub neben einem Rottweiler, vor ihr steht ein kleiner Welpe", "50% 45%"),
+ "kontakt": ("frau-mit-rottweiler-und-welpe", 1000, 1333, "Eine Frau mit Kappe hockt im Herbstlaub neben einem Rottweiler, vor ihr steht ein kleiner Welpe", "50% 0%"),
  "uebung": ("gruppe-uebung-wiese", 1000, 1333, "Mehrere Teams üben auf der Wiese der Hundeschule, die Hunde warten ruhig neben ihren Menschen", "50% 55%"),
 }
 TEL = "0152/34124401"
@@ -236,7 +236,7 @@ def index():
       <p class="claim">Hundetraining im Allgäu – gewaltfrei, persönlich, auf euch zugeschnitten.</p>
       <div class="cta-row">
         <a class="btn" href="kontakt.html#anmelden">Kennenlerngespräch vereinbaren {ARROW}</a>
-        <a class="tlink" href="{TEL_HREF}">unkompliziert per WhatsApp oder Anruf: {TEL}</a>
+        <a class="tlink desk-only" href="{TEL_HREF}">unkompliziert per WhatsApp oder Anruf: {TEL}</a>
       </div>
       <p class="note">Altusried/Krugzell · Gruppen mit 3 bis 10 Teams · Freitag und Samstag</p>
     </div>
