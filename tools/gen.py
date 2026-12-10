@@ -748,6 +748,8 @@ def impressum():
     <p>Evas Hundeschule<br>Eva Kupzok<br>Gries 1<br>87452 Altusried/Krugzell</p>
     <h2>Kontakt</h2>
     <p>Telefon: <a href="tel:+4915234124401">{TEL}</a><br>E-Mail: <a href="mailto:kupzok66@googlemail.de">kupzok66@googlemail.de</a></p>
+    <h2>Berufsbezogene Angaben</h2>
+    <p>Eva Kupzok verfügt über den Sachkundenachweis zur Ausbildung von Hunden nach § 11 Abs. 1 Satz 1 Nr. 8 Buchstabe f Tierschutzgesetz (TierSchG).</p>
   </div>
 </section>
 '''
