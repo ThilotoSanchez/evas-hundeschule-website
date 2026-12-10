@@ -25,6 +25,9 @@ LOCAL = {
  "bank":  ("eva-mit-hunden-bank", 1000, 1333, "Eva sitzt lächelnd im Gras, um sie herum fünf große Hunde vor einer Bank unter einem Baum", "50% 75%"),
  "haus":  ("gruppe-vor-dem-haus", 1000, 1333, "Hundehalter mit ihren Hunden stehen auf der sonnigen Wiese vor dem Haus der Hundeschule", "50% 70%"),
  "welpentraining": ("welpentraining-dackelwelpe", 1000, 1333, "Eine Trainerin hockt auf der Wiese und übt mit einem jungen Dackelwelpen an der Leine", "50% 65%"),
+ "eva": ("eva-mit-rottweiler", 952, 956, "Eva kniet im Freien und hat den Arm um ihren Rottweiler gelegt, beide schauen freundlich in die Kamera", "50% 40%"),
+ "geschichte": ("eva-und-freundin-mit-chihuahua", 1000, 750, "Zwei lachende Frauen halten einen kleinen beigen Chihuahua im Arm, im Hintergrund ein Haus", "50% 40%"),
+ "kontakt": ("frau-mit-rottweiler-und-welpe", 1000, 1333, "Eine Frau mit Kappe hockt im Herbstlaub neben einem Rottweiler, vor ihr steht ein kleiner Welpe", "50% 45%"),
  "uebung": ("gruppe-uebung-wiese", 1000, 1333, "Mehrere Teams üben auf der Wiese der Hundeschule, die Hunde warten ruhig neben ihren Menschen", "50% 55%"),
 }
 TEL = "0152/34124401"
@@ -214,7 +217,7 @@ def stage_html():
         f'<rect class="drop" style="--d:{d}" x="{x}" y="0" width="3" height="18" rx="1.5"/>'
         for x, d in [(30, 0), (80, .5), (130, .2), (180, .8), (230, .35), (280, .65), (330, .1), (380, .9), (430, .45), (470, .7)])
     return f'''<div class="stage rv" id="stage" role="img" aria-label="Foto: die Wiese bei Sonne, bei Regen die Tenne">
-        {img("wiese", 1000, 800, "", cls="s-sun")}
+        {limg("haus", sizes="(min-width:56rem) 50vw, 100vw", cls="s-sun", alt="")}
         {img("tenne", 1000, 800, "", cls="s-rain")}
         <svg class="rain-fx" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{drops}</svg>
       </div>'''
@@ -296,7 +299,7 @@ def index():
 <section class="section" aria-labelledby="h-eva">
   <div class="wrap eva-grid">
     <div class="eva-photos rv">
-      {lphoto("bank", "r-45", "arch main", sizes="(min-width:56rem) 30vw, 100vw")}
+      {lphoto("eva", "r-45", "arch main", sizes="(min-width:56rem) 30vw, 100vw")}
       {ph("dog", "", "r-45", "mini a sm")}
     </div>
     <div>
@@ -379,7 +382,7 @@ def training():
         <a class="chip" href="#einzel">Einzelstunde</a><a class="chip" href="#spezielles">Agility, Fährte, Begleithund</a>
       </nav>
     </div>
-    {lphoto("welpentraining", "r-54", "round-l side", sizes="(min-width:56rem) 24rem, 100vw")}
+    {lphoto("uebung", "r-54", "round-l side", sizes="(min-width:56rem) 24rem, 100vw")}
   </div>
   {wave()}
 </section>
@@ -573,7 +576,7 @@ def ueber_eva():
       <h1 id="h-page">Das Ziel ist <em>Lebensfreude.</em></h1>
       <p class="lead">Eva Kupzok lebt im Allgäu an der Iller, mit ihrem Mann und ihrem Rottweiler Chito, der im Training mitarbeitet.</p>
     </div>
-    {lphoto("bank", "r-45", "arch side", sizes="(min-width:56rem) 24rem, 100vw")}
+    {lphoto("eva", "r-45", "arch side", sizes="(min-width:56rem) 24rem, 100vw")}
   </div>
   {wave()}
 </section>
@@ -588,7 +591,7 @@ def ueber_eva():
         <p>Mit 20 bekam Eva eine Appenzeller Sennenhündin und lernte so einen erfahrenen Hundetrainer kennen. Er wurde über zwölf Jahre ihr Lehrmeister. Auch ihr Rottweiler Chito hilft heute mit im Training.</p>
       </div>
     </div>
-    {photo("berge", 900, 720, "Grüne Bergwiese mit Wildblumen und Bergen im Hintergrund", "r-54", "round-l rv")}
+    {lphoto("geschichte", "r-54", "round-l rv", sizes="(min-width:56rem) 40vw, 100vw")}
   </div>
 </section>
 
@@ -694,7 +697,7 @@ def kontakt():
       <h1 id="h-page">Ruf Eva einfach <em>an.</em></h1>
       <p class="lead">Eva ist am besten telefonisch erreichbar. Wenn sie gerade nicht rangehen kann, ruft sie zurück.</p>
     </div>
-    {lphoto("bank", "r-45", "arch side", sizes="(min-width:56rem) 24rem, 100vw")}
+    {lphoto("kontakt", "r-45", "arch side", sizes="(min-width:56rem) 24rem, 100vw")}
   </div>
   {wave()}
 </section>
