@@ -160,7 +160,7 @@ def foot():
       </div>
       <div>
         <h2>Rechtliches</h2>
-        <!-- PLATZHALTER: Impressum und Datenschutzerklärung müssen noch erstellt werden -->
+        <!-- PLATZHALTER: Datenschutzerklärung muss noch erstellt werden -->
         <a href="impressum.html">Impressum</a><br>
         <a href="datenschutz.html">Datenschutz</a>
       </div>
@@ -735,6 +735,28 @@ def kontakt():
 
 
 # ---------------------------------------------------------------- RECHTLICHES
+def impressum():
+    p = head("impressum", "Impressum – Evas Hundeschule", "Impressum von Evas Hundeschule.")
+    p += f'''
+<section class="page-hero" aria-labelledby="h-page">
+  <div class="wrap"><h1 id="h-page" style="font-size:clamp(2.5rem,7vw,5rem)">Impressum</h1></div>
+  {wave()}
+</section>
+<section class="section" style="padding-top:0">
+  <div class="wrap legal-page">
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>Evas Hundeschule<br>Eva Kupzok<br>Gries 1<br>87452 Altusried/Krugzell</p>
+    <h2>Kontakt</h2>
+    <p>Telefon: <a href="tel:+4915234124401">{TEL}</a><br>E-Mail: <a href="mailto:kupzok66@googlemail.de">kupzok66@googlemail.de</a></p>
+    <h2>Berufsbezogene Angaben</h2>
+    <p>Eva Kupzok verfügt über den Sachkundenachweis zur Ausbildung von Hunden nach § 11 Abs. 1 Satz 1 Nr. 8 Buchstabe f Tierschutzgesetz (TierSchG).</p>
+  </div>
+</section>
+'''
+    p += foot()
+    return p
+
+
 def legal(page, title, intro):
     p = head(page, f"{title} – Evas Hundeschule", f"{title} von Evas Hundeschule.")
     p += f'''
@@ -747,7 +769,6 @@ def legal(page, title, intro):
     <div class="todo"><p>{intro}</p></div>
     <h2>Angaben, die schon feststehen</h2>
     <p>Evas Hundeschule<br>Eva Kupzok<br>Gries 1<br>87452 Altusried/Krugzell<br>Telefon: {TEL}</p>
-    <!-- TODO: E-Mail-Adresse klären (.com oder .de) und Angaben prüfen lassen -->
   </div>
 </section>
 '''
@@ -762,6 +783,6 @@ if __name__ == "__main__":
     write("ueber-eva.html", ueber_eva())
     write("stimmen.html", stimmen())
     write("kontakt.html", kontakt())
-    write("impressum.html", legal("impressum", "Impressum", "Platzhalter: Das Impressum wird nach den Angaben von Eva erstellt und rechtlich geprüft."))
+    write("impressum.html", impressum())
     write("datenschutz.html", legal("datenschutz", "Datenschutz", "Platzhalter: Die Datenschutzerklärung fehlt bisher und muss neu erstellt werden, über einen Generator oder eine Rechtsberatung. Sie betrifft vor allem den Link zu Google Maps sowie Telefon und WhatsApp."))
     print("ok")

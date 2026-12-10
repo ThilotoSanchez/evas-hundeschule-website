@@ -18,6 +18,6 @@ Statische Website, kein Build-Schritt. `index.html` im Browser öffnen genügt.
 ## Offen
 
 - Fotos sind Unsplash-Platzhalter (Bildnachweis im Footer), Personenfotos fehlen.
-- Impressum und Datenschutz sind Platzhalter und müssen rechtlich erstellt werden.
+- Impressum steht (Angaben von Eva). Datenschutz ist noch Platzhalter und muss rechtlich erstellt werden.
 - Preise und Termine für Agility, Fährte, Begleithund, Hausbesuch klären.
 - Wegbeschreibung und Parkhinweis ergänzen.
