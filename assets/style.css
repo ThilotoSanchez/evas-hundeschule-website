@@ -39,7 +39,7 @@
    BASIS
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--sand);color:var(--deep);font:400 var(--t-body)/1.65 var(--f-text);overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 h1,h2,h3,p,ul,ol,blockquote,figure{margin:0}
@@ -90,6 +90,9 @@ h2.big em,.hero h1 em{font-style:italic;font-weight:400}
 .dark .btn:not(.ghost):hover{background:var(--sage);border-color:var(--sage);color:var(--deep)}
 .tlink{font-weight:700;text-decoration:underline;text-decoration-color:var(--fern);text-decoration-thickness:3px;text-underline-offset:.3em;transition:text-decoration-color .2s var(--ease-soft)}
 .tlink:hover{text-decoration-color:currentColor}
+
+/* Sanftes Scrollen nur bei Klick auf Anker (JS setzt .smooth), nie beim Zurückgehen */
+html.smooth{scroll-behavior:smooth}
 
 /* Scroll-Einblendung (nur opacity/transform) */
 .js .rv{opacity:0;transform:translateY(1.75rem);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
@@ -270,7 +273,6 @@ footer address{font-style:normal}
    BEWEGUNG REDUZIEREN
    ========================================================================== */
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .rv{opacity:1;transform:none}
   .paws .p{opacity:.85;transform:none}

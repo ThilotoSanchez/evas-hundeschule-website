@@ -3,6 +3,34 @@
   root.classList.add('js');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+  /* Scrollposition beim Zurückgehen wiederherstellen */
+  var KEY='scroll:'+location.pathname;
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  function savePos(){try{sessionStorage.setItem(KEY,String(Math.round(scrollY)))}catch(e){}}
+  addEventListener('pagehide',savePos);
+  d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')savePos()});
+  var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  var isBack=nav?(nav.type==='back_forward'||nav.type==='reload'):false;
+  if(isBack&&!location.hash){
+    var target=0;try{target=parseInt(sessionStorage.getItem(KEY),10)||0}catch(e){}
+    if(target>0){
+      var done=false;
+      var jump=function(){if(!done)scrollTo({top:target,left:0,behavior:'instant'})};
+      jump();
+      addEventListener('load',jump);
+      if(d.fonts&&d.fonts.ready)d.fonts.ready.then(jump);
+      var stop=function(){done=true;removeEventListener('wheel',stop);removeEventListener('touchstart',stop);removeEventListener('keydown',stop)};
+      addEventListener('wheel',stop,{passive:true});addEventListener('touchstart',stop,{passive:true});addEventListener('keydown',stop);
+    }
+  }
+
+  /* Sanftes Scrollen nur bei Klick auf Anker-Links */
+  if(!reduce)d.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a){root.classList.add('smooth');setTimeout(function(){root.classList.remove('smooth')},1200)}
+  });
+
   /* Menü (mobil) */
   var burger=d.querySelector('.burger'), menu=d.getElementById('menu');
   function setMenu(open){
