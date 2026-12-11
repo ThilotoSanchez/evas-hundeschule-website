@@ -17,7 +17,7 @@ Statische Website, kein Build-Schritt. `index.html` im Browser öffnen genügt.
 
 ## Offen
 
-- Fotos sind Unsplash-Platzhalter (Bildnachweis im Footer), Personenfotos fehlen.
+- Alle Fotos liegen in `images/` (je in 1000 px und 600 px). Ein Teil sind noch Unsplash-Platzhalter (Bildnachweis im Footer), Fotos für die Chito-Galerie und den Sachkundenachweis fehlen noch.
 - Impressum steht (Angaben von Eva). Datenschutz ist noch Platzhalter und muss rechtlich erstellt werden.
 - Preise und Termine für Agility, Fährte, Begleithund, Hausbesuch klären.
 - Wegbeschreibung und Parkhinweis ergänzen.
