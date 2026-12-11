@@ -23,6 +23,7 @@ LOCAL = {
  "eva": ("eva-mit-rottweiler", 952, 956, "Eva kniet im Freien und hat den Arm um ihren Rottweiler gelegt, beide schauen freundlich in die Kamera", "50% 40%"),
  "geschichte": ("eva-und-freundin-mit-chihuahua", 1000, 750, "Zwei lachende Frauen halten einen kleinen beigen Chihuahua im Arm, im Hintergrund ein Haus", "50% 40%"),
  "kontakt": ("frau-mit-rottweiler-und-welpe", 1000, 1333, "Eine Frau mit Kappe hockt im Herbstlaub neben einem Rottweiler, vor ihr steht ein kleiner Welpe", "50% 0%"),
+ "gespraech": ("frau-uebt-mit-rottweiler-auf-wiese", 1000, 1333, "Eine Frau mit Kappe übt auf der Wiese mit einem Rottweiler, der aufmerksam zu ihrer Hand schaut", "50% 30%"),
  "uebung": ("gruppe-uebung-wiese", 1000, 1333, "Mehrere Teams üben auf der Wiese der Hundeschule, die Hunde warten ruhig neben ihren Menschen", "50% 55%"),
 }
 TEL = "0152/34124401"
@@ -526,7 +527,7 @@ def ablauf():
         <div><span class="num">1</span><h2>Kennenlerngespräch</h2>
           <p class="lead">Ihr erzählt, was euch beschäftigt. Eva schaut sich Hund und Mensch an.</p>
           <p style="margin-top:var(--s2);max-width:44ch">Am Anfang steht immer das Gespräch. Danach passt Eva das Training an euch an.</p></div>
-        {ph("person", "Foto von Eva im Gespräch folgt", "r-54", "round-l")}
+        {lphoto("gespraech", "r-54", "round-l", sizes="(min-width:56rem) 40vw, 100vw")}
       </article>
       <article class="big-step rv">
         <div><span class="num">2</span><h2>Euer Plan</h2>
