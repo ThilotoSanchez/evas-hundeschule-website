@@ -664,17 +664,6 @@ def stimmen():
     <!-- TODO: Link zu den Google-Bewertungen einfügen, sobald es welche gibt -->
   </div>
 </section>
-
-<section class="section dark forest" aria-labelledby="h-you">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Und bald: ihr</p>
-      <h2 class="big rv" id="h-you">Hier kommen Fotos von euch.</h2>
-      <p class="lead rv" style="margin-top:var(--s3)">Mensch und Hund beim Training, in der Wiese und in der Tenne. Sobald Eva Fotos hat, stehen sie hier.</p>
-    </div>
-    {ph("dog", "Foto von Kunden-Teams folgt", "r-54", "round-l rv")}
-  </div>
-</section>
 '''
     p += cta_band()
     p += foot()
