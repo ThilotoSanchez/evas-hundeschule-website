@@ -419,6 +419,8 @@ footer address{font-style:normal}
 .voice header cite{margin:0}
 .voices.home{columns:1}
 .legal-page{max-width:46rem}
+.legal-page ul{list-style:disc;padding-left:1.4rem;margin:var(--s1) 0}
+.legal-page li{margin:.25rem 0}
 .legal-page h2{font:600 var(--t-h3)/1.1 var(--f-display);margin:var(--s4) 0 var(--s1)}
 .todo{border:2px dashed var(--fern);border-radius:var(--r-m);padding:var(--s3);margin-top:var(--s3)}
 details.credits{margin-top:var(--s4);font-size:.875rem;color:var(--sand-dim)}
