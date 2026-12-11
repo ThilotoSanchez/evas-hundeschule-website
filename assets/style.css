@@ -315,6 +315,7 @@ footer address{font-style:normal}
 .page-hero .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(2rem,6vw,5rem);fill:var(--sand)}
 .page-hero .side{max-width:24rem;width:100%}
 .page-hero .side.photo,.page-hero .side.ph{justify-self:end}
+@media (min-width:56rem){.page-hero .side.tall-desk{aspect-ratio:3/4;max-width:22rem}}
 
 .chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s4)}
 .chip{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1.1rem;border:2px solid var(--sage);border-radius:var(--r-pill);text-decoration:none;font-weight:700;transition:background-color .25s var(--ease-soft),color .25s var(--ease-soft),transform .3s var(--ease)}

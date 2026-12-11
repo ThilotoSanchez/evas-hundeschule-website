@@ -5,12 +5,10 @@ import os, html
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = {  # Schlüssel: (Dateiname in images/, Fotograf:in auf Unsplash)
- "hero": ("mensch-und-hund-auf-bergpfad", "Nikola Mihajloski"),
  "welpe": ("welpe-liegt-im-gras", "Mia Anderson"),
  "leckerli": ("hund-wartet-auf-leckerli", "Dogfluence.com"),
  "bindung": ("frau-spielt-mit-hund-im-gras", "Richard Brutyo"),
  "tenne": ("holztenne-innenraum", "Jan Allbeck"),
- "senior": ("grauer-senior-hund", "Kamil Klyta"),
  "agility": ("hund-springt-ueber-agility-huerde", "Roger Chapman"),
  "faehrte": ("hund-mit-nase-am-boden-faehrte", "Sydney Moore"),
  "anfahrt": ("landstrasse-zwischen-wiesen-und-bergen", "Anjith Paul"),
@@ -24,6 +22,9 @@ LOCAL = {
  "geschichte": ("eva-und-freundin-mit-chihuahua", 1000, 750, "Zwei lachende Frauen halten einen kleinen beigen Chihuahua im Arm, im Hintergrund ein Haus", "50% 40%"),
  "kontakt": ("frau-mit-rottweiler-und-welpe", 1000, 1333, "Eine Frau mit Kappe hockt im Herbstlaub neben einem Rottweiler, vor ihr steht ein kleiner Welpe", "50% 0%"),
  "gespraech": ("frau-uebt-mit-rottweiler-auf-wiese", 1000, 1333, "Eine Frau mit Kappe übt auf der Wiese mit einem Rottweiler, der aufmerksam zu ihrer Hand schaut", "50% 30%"),
+ "gruppe1": ("hundehalter-mit-hunden-auf-der-wiese", 1000, 1333, "Hundehalter stehen mit ihren Hunden auf der sonnigen Wiese der Hundeschule, zwei Leonberger und zwei Rottweiler begrüßen sich", "50% 35%"),
+ "gruppe2": ("rottweiler-wartet-auf-der-wiese", 1000, 1333, "Ein Rottweiler wartet ruhig im Gras, im Hintergrund sitzt eine Frau auf einer Bank", "50% 50%"),
+ "gruppe3": ("hundehalter-streicheln-hunde-in-der-gruppe", 1000, 1233, "Zwei Hundehalter streicheln ihre Hunde, einen Leonberger und einen braunen Hund, in der Gruppe", "50% 30%"),
  "uebung": ("gruppe-uebung-wiese", 1000, 1333, "Mehrere Teams üben auf der Wiese der Hundeschule, die Hunde warten ruhig neben ihren Menschen", "50% 55%"),
 }
 TEL = "0152/34124401"
@@ -379,7 +380,7 @@ def training():
         <a class="chip" href="#einzel">Einzelstunde</a><a class="chip" href="#spezielles">Agility, Fährte, Begleithund</a>
       </nav>
     </div>
-    {lphoto("uebung", "r-54", "round-l side", sizes="(min-width:56rem) 24rem, 100vw")}
+    {lphoto("gruppe1", "r-54", "round-l side tall-desk", sizes="(min-width:56rem) 24rem, 100vw")}
   </div>
   {wave()}
 </section>
@@ -446,9 +447,9 @@ def training():
     </div>
     <div class="offer-media pair offer-media-flip">
       {lphoto("uebung", "r-34", "round-l rv", sizes="(min-width:56rem) 20vw, 50vw")}
-      {photo("senior", 700, 933, "Ein grauer Senior-Hund mit wachen Augen im Gras", "r-34", "round-l rv")}
-      {photo("hero", 700, 933, "Mensch und Hund gehen entspannt nebeneinander auf einem Bergpfad", "r-34", "round-l rv desk-only")}
-      {photo("bindung", 700, 933, "Eine Frau sitzt im Gras und spielt mit ihrem Hund", "r-34", "round-l rv desk-only")}
+      {lphoto("gruppe1", "r-34", "round-l rv", sizes="(min-width:56rem) 20vw, 50vw")}
+      {lphoto("gruppe2", "r-34", "round-l rv desk-only", sizes="(min-width:56rem) 20vw, 50vw")}
+      {lphoto("gruppe3", "r-34", "round-l rv desk-only", sizes="(min-width:56rem) 20vw, 50vw")}
     </div>
   </div>
 </section>
