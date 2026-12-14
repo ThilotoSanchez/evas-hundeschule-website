@@ -797,6 +797,7 @@ def datenschutz():
     <h2>6. Cookies und lokaler Speicher</h2>
     <p>Diese Website setzt keine Cookies und nutzt keine Analyse-, Statistik- oder Werbe-Werkzeuge. Es gibt deshalb auch kein Cookie-Banner.</p>
     <p>Die Seite merkt sich nur kurz in deinem Browser (im „Session Storage“), wie weit du gescrollt hast, damit du beim Zurückgehen an der gleichen Stelle landest. Dieser Wert bleibt auf deinem Gerät, wird nicht an uns gesendet und verschwindet, wenn du den Tab schließt.</p>
+    <p>Wenn du das Willkommens-Fenster schließt, merkt sich dein Browser das (im „Local Storage“), damit es nicht bei jedem Besuch wieder erscheint. Dieser Wert bleibt auf deinem Gerät und wird nicht an uns gesendet.</p>
 
     <h2>7. Externe Links</h2>
     <p>Auf dieser Website gibt es Links zu anderen Seiten, zum Beispiel zu Unsplash im Bildnachweis. Für deren Datenschutz sind die jeweiligen Betreiber verantwortlich.</p>
