@@ -82,4 +82,15 @@
   }
 
   d.querySelectorAll('.year').forEach(function(y){y.textContent=new Date().getFullYear()});
+
+  /* Willkommens-Pop-up: einmal beim ersten Besuch, nicht auf den Rechtsseiten */
+  var w=d.getElementById('welcome'),pg=d.body.dataset.page;
+  if(w&&w.showModal&&pg!=='impressum'&&pg!=='datenschutz'){
+    var seen=false;try{seen=localStorage.getItem('welcome-seen')}catch(e){}
+    if(!seen){
+      setTimeout(function(){w.showModal()},1500);
+      w.addEventListener('close',function(){try{localStorage.setItem('welcome-seen','1')}catch(e){}});
+      w.querySelector('a').addEventListener('click',function(){try{localStorage.setItem('welcome-seen','1')}catch(e){}});
+    }
+  }
 })();

@@ -169,6 +169,14 @@ def foot():
     <p class="legal">© <span class="year">2026</span> Evas Hundeschule · Eva Kupzok</p>
   </div>
 </footer>
+<dialog class="welcome" id="welcome" aria-labelledby="welcome-h">
+  <form method="dialog"><button class="welcome-x" aria-label="Schließen">&times;</button></form>
+  <p class="eyebrow">Herzlich willkommen</p>
+  <h2 id="welcome-h">Deine erste Schnupper-Stunde ist kostenlos</h2>
+  <p>Komm in Ruhe vorbei und lern Eva und die Hundeschule kennen. Du und dein Hund dürft einfach schauen, wie es sich anfühlt.</p>
+  <p class="welcome-act"><a class="btn" href="kontakt.html#anmelden">Schnupper-Stunde anfragen</a>
+  <form method="dialog"><button class="btn ghost">Später</button></form></p>
+</dialog>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
