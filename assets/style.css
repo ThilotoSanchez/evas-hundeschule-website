@@ -459,6 +459,7 @@ h1,h2,h3{overflow-wrap:break-word}
 
 /* Willkommens-Pop-up (erster Besuch) */
 .welcome{border:0;border-radius:var(--r-m);padding:var(--s6) var(--s5);max-width:min(30rem,calc(100vw - 2rem));background:var(--sand);color:var(--deep);box-shadow:var(--shadow);position:fixed}
+.welcome:not([open]){display:none}
 .welcome::backdrop{background:color-mix(in srgb,var(--deep) 55%,transparent)}
 .welcome h2{font-family:var(--f-display);font-size:1.75rem;line-height:1.15;margin:.25rem 0 var(--s3)}
 .welcome-act{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}

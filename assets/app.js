@@ -88,9 +88,9 @@
   if(w&&w.showModal&&pg!=='impressum'&&pg!=='datenschutz'){
     var seen=false;try{seen=localStorage.getItem('welcome-seen')}catch(e){}
     if(!seen){
-      setTimeout(function(){w.showModal()},1500);
+      setTimeout(function(){if(!w.open)w.showModal()},1500);
       w.addEventListener('close',function(){try{localStorage.setItem('welcome-seen','1')}catch(e){}});
-      w.querySelector('a').addEventListener('click',function(){try{localStorage.setItem('welcome-seen','1')}catch(e){}});
+      w.querySelector('a').addEventListener('click',function(){w.close()}); /* schließt auch bei Ziel auf derselben Seite */
     }
   }
 })();
