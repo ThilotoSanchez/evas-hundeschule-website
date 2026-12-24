@@ -15,7 +15,7 @@ Enthält `gen.py`, den einzigen Generator der Website. Navigation, Footer und al
 - Neue Fotos brauchen einen Eintrag in `LOCAL` (Dateiname ohne Endung, Breite, Höhe, Alt-Text, `object-position`) oder `IMG`; beide Dateien `images/NAME.jpg` und `images/NAME-600.jpg` müssen existieren [gen.py:`limg`, `img`].
 - Jedes Bild bekommt einen Alt-Text; dekorative Bilder haben bewusst `alt=""` [gen.py:`limg`, `stage_html`].
 - `NAV` steuert Menü und Footer zugleich; jedem Eintrag muss eine `<slug>.html` im Hauptverzeichnis entsprechen [gen.py:`NAV`, `head`, `foot`].
-- IDs und Klassen, die `assets/app.js` erwartet (`menu`, `leash`, `stage`, `b-sun`, `b-rain`, `p-sun`, `p-rain`, `.burger`, `.rv`, `.year`, `data-page`), müssen im erzeugten HTML bleiben [gen.py:`head`, `stage_html`, `index`].
+- IDs und Klassen, die `assets/app.js` erwartet (`menu`, `leash`, `stage`, `b-sun`, `b-rain`, `welcome`, `p-sun`, `p-rain`, `.burger`, `.rv`, `.year`, `data-page`), müssen im erzeugten HTML bleiben [gen.py:`head`, `foot`, `stage_html`, `index`].
 - Mit `<!-- BEISPIEL: ... -->` markierte Stellen sind Platzhalter, keine echten Angaben [gen.py:`ph`, `avatar`, `head`].
 - Texte auf Deutsch, warm und einladend für Hundeneulinge.
 

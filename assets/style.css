@@ -460,3 +460,13 @@ h1,h2,h3{overflow-wrap:break-word}
 .voices.home .voice blockquote{font-size:1.0625rem}
 .dog-trio{display:grid;gap:var(--s2);margin-top:var(--s5);max-width:22rem}
 @media (min-width:56rem){.dog-trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);max-width:none}}
+
+/* Willkommens-Pop-up (erster Besuch) */
+.welcome{border:0;border-radius:var(--r-m);padding:var(--s6) var(--s5);max-width:min(30rem,calc(100vw - 2rem));background:var(--sand);color:var(--deep);box-shadow:var(--shadow);position:fixed}
+.welcome:not([open]){display:none}
+.welcome::backdrop{background:color-mix(in srgb,var(--deep) 55%,transparent)}
+.welcome h2{font-family:var(--f-display);font-size:1.75rem;line-height:1.15;margin:.25rem 0 var(--s3)}
+.welcome-act{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
+.welcome-act form{display:contents}
+.welcome-x{position:absolute;top:.5rem;right:.75rem;width:2.75rem;height:2.75rem;border:0;background:none;font-size:2rem;line-height:1;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.welcome[open]{animation:wel .4s var(--ease)}@keyframes wel{from{opacity:0;transform:translateY(1rem)}}}

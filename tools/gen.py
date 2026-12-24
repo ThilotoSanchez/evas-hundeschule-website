@@ -169,6 +169,14 @@ def foot():
     <p class="legal">© <span class="year">2026</span> Evas Hundeschule · Eva Kupzok</p>
   </div>
 </footer>
+<dialog class="welcome" id="welcome" aria-labelledby="welcome-h">
+  <form method="dialog"><button class="welcome-x" aria-label="Schließen">&times;</button></form>
+  <p class="eyebrow">Herzlich willkommen</p>
+  <h2 id="welcome-h">Deine erste Schnupper-Stunde ist kostenlos</h2>
+  <p>Komm in Ruhe vorbei und lern Eva und die Hundeschule kennen. Du und dein Hund dürft einfach schauen, wie es sich anfühlt.</p>
+  <div class="welcome-act"><a class="btn" href="kontakt.html#anmelden">Schnupper-Stunde anfragen</a>
+  <form method="dialog"><button class="btn ghost">Später</button></form></div>
+</dialog>
 <script src="assets/app.js" defer></script>
 </body>
 </html>
@@ -789,6 +797,7 @@ def datenschutz():
     <h2>6. Cookies und lokaler Speicher</h2>
     <p>Diese Website setzt keine Cookies und nutzt keine Analyse-, Statistik- oder Werbe-Werkzeuge. Es gibt deshalb auch kein Cookie-Banner.</p>
     <p>Die Seite merkt sich nur kurz in deinem Browser (im „Session Storage“), wie weit du gescrollt hast, damit du beim Zurückgehen an der gleichen Stelle landest. Dieser Wert bleibt auf deinem Gerät, wird nicht an uns gesendet und verschwindet, wenn du den Tab schließt.</p>
+    <p>Wenn du das Willkommens-Fenster schließt, merkt sich dein Browser das (im „Local Storage“), damit es nicht bei jedem Besuch wieder erscheint. Dieser Wert bleibt auf deinem Gerät und wird nicht an uns gesendet.</p>
 
     <h2>7. Externe Links</h2>
     <p>Auf dieser Website gibt es Links zu anderen Seiten, zum Beispiel zu Unsplash im Bildnachweis. Für deren Datenschutz sind die jeweiligen Betreiber verantwortlich.</p>

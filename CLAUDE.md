@@ -22,7 +22,7 @@ Statische Website für Evas Hundeschule (Allgäu), kein Build-Schritt. Die acht 
 
 ## Global Side Effects
 - `python3 tools/gen.py` überschreibt alle acht HTML-Seiten im Hauptverzeichnis.
-- Im Browser: `sessionStorage` für die Scrollposition. Externe Verbindungen nur über Links (WhatsApp, Unsplash-Bildnachweis).
+- Im Browser: `sessionStorage` für die Scrollposition, `localStorage` (`welcome-seen`) fürs Willkommens-Pop-up. Externe Verbindungen nur über Links (WhatsApp, Unsplash-Bildnachweis).
 
 ## System Verification
 - Run: `python3 tools/gen.py && git diff --stat`, dann `index.html` im Browser öffnen.
