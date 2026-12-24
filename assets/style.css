@@ -132,7 +132,11 @@ html.smooth{scroll-behavior:smooth}
   .burger{display:flex}
   .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);padding:var(--s2) var(--gutter) var(--s4);border-top:1px solid var(--line-light);
     opacity:0;visibility:hidden;transform:translateY(-.75rem);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
-  .menu.open{opacity:1;visibility:visible;transform:none}
+  .menu.open{opacity:1;visibility:visible;transform:none;max-height:calc(100dvh - 4.5rem);overflow-y:auto;overscroll-behavior:contain}
+  /* dunkler Schleier zwischen Menü und Seite */
+  .nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;z-index:-1;background:rgb(0 0 0/.6);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
+  html.menu-open .nav::after{opacity:1;visibility:visible}
+  html.menu-open,html.menu-open body{overflow:hidden}
   .menu a:not(.btn){min-height:3.25rem;font-size:1.25rem;border-bottom:1px solid var(--line-light)}
   .menu a:not(.btn)::after{display:none}
   .menu .btn{margin-top:var(--s3);min-height:3.5rem}

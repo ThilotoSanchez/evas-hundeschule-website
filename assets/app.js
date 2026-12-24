@@ -35,11 +35,13 @@
   var burger=d.querySelector('.burger'), menu=d.getElementById('menu');
   function setMenu(open){
     menu.classList.toggle('open',open);
+    d.documentElement.classList.toggle('menu-open',open);
     burger.setAttribute('aria-expanded',open);
     burger.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
   }
   burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  d.querySelector('.nav').addEventListener('click',function(e){if(e.target.classList.contains('nav'))setMenu(false)});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
 
   /* Aktive Seite im Menü */
